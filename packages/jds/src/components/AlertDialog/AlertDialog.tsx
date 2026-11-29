@@ -39,8 +39,18 @@ const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTriggerProps
 
 AlertDialogTrigger.displayName = "AlertDialog.Trigger";
 
+const focusSecondaryAction = (event: Event) => {
+  const secondary = (event.target as Element | null)?.querySelector<HTMLElement>(
+    "[data-alert-dialog-secondary]:not(:disabled)",
+  );
+  if (!secondary) return;
+
+  event.preventDefault();
+  secondary.focus({ preventScroll: true });
+};
+
 const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
-  ({ children, closeOnInteractOutside = true, container, width }, ref) => {
+  ({ children, closeOnInteractOutside = false, container, width }, ref) => {
     const panelStyle =
       width == null ? undefined : assignInlineVars({ [styles.panelWidth]: pxToRem(width) });
 
@@ -49,8 +59,10 @@ const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
         <DialogPrimitive.Overlay className={styles.overlay} />
         <DialogPrimitive.Content
           ref={ref}
+          role='alertdialog'
           className={clsx(styles.positioner, styles.panel)}
           style={panelStyle}
+          onOpenAutoFocus={focusSecondaryAction}
           onInteractOutside={closeOnInteractOutside ? undefined : event => event.preventDefault()}
         >
           {children}
@@ -177,6 +189,7 @@ const AlertDialogAction = forwardRef<HTMLButtonElement, AlertDialogActionProps>(
       <BlockButton
         ref={ref}
         {...rest}
+        data-alert-dialog-secondary={isSecondary ? "" : undefined}
         hierarchy={hierarchy}
         variant={isSecondary ? "outlined" : "solid"}
         size={size}

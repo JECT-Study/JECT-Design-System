@@ -28,7 +28,7 @@ const meta: Meta<StoryArgs> = {
       control: "boolean",
       description:
         "`AlertDialog.Content`의 prop입니다. `true`로 설정하면 다이얼로그 바깥을 클릭하거나 바깥으로 포커스를 이동했을 때 다이얼로그가 닫힙니다. Esc 키 동작에는 영향을 주지 않습니다.",
-      table: { defaultValue: { summary: "true" } },
+      table: { defaultValue: { summary: "false" } },
     },
     buttonLayout: {
       control: "inline-radio",
@@ -39,7 +39,7 @@ const meta: Meta<StoryArgs> = {
     },
   },
   args: {
-    closeOnInteractOutside: true,
+    closeOnInteractOutside: false,
     buttonLayout: "horizontal",
   },
 };
@@ -100,7 +100,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          "Action을 클릭해도 다이얼로그는 닫히지 않습니다. 닫으려면 `onClick`에서 `open`을 `false`로 변경해야 합니다.",
+          "Action을 클릭해도 다이얼로그는 닫히지 않습니다. 닫으려면 `onClick`에서 `open`을 `false`로 변경해야 합니다. 다이얼로그가 열리면 secondary Action에 포커스가 이동합니다.",
       },
       source: {
         code: `const [open, setOpen] = useState(false);
@@ -213,8 +213,8 @@ const cellStyle: CSSProperties = {
 
 const MATRIX_CELL_CLASS = "alert-dialog-variant-cell";
 const MATRIX_STYLE = `
-.${MATRIX_CELL_CLASS} > *:not([role="dialog"]) { display: none; }
-.${MATRIX_CELL_CLASS} [role="dialog"] { position: static; transform: none; animation: none; }
+.${MATRIX_CELL_CLASS} > *:not([role="alertdialog"]) { display: none; }
+.${MATRIX_CELL_CLASS} [role="alertdialog"] { position: static; transform: none; animation: none; }
 .${MATRIX_CELL_CLASS} :where(button, label)::before, .${MATRIX_CELL_CLASS} :where(button, label)::after { box-shadow: none !important; }
 `;
 
