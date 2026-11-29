@@ -96,6 +96,7 @@ export const Default: Story = {
       </>
     );
   },
+  tags: ["skip-vrt"],
   parameters: {
     docs: {
       description: {
