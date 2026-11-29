@@ -1,2 +1,13 @@
 export { AlertDialog } from "./AlertDialog";
-export type { AlertDialogButtonLayout, AlertDialogProps } from "./alertDialog.types";
+export type {
+  AlertDialogButtonLayout,
+  AlertDialogRootProps,
+  AlertDialogTriggerProps,
+  AlertDialogContentProps,
+  AlertDialogTitleProps,
+  AlertDialogDescriptionProps,
+  AlertDialogFooterProps,
+  AlertDialogCheckboxProps,
+  AlertDialogActionHierarchy,
+  AlertDialogActionProps,
+} from "./alertDialog.types";

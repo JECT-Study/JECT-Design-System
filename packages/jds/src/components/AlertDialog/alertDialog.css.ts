@@ -75,17 +75,13 @@ const minPanelWidth = pxToRem(400);
 const maxPanelWidth = pxToRem(560);
 const availableWidth = `calc(100% - ${pxToRem(32)})`;
 
-/**
- * `AlertDialog`의 `width` prop이 rem으로 변환해 주입하는 비공개 변수.
- * panel이 fallback으로만 읽으므로 인라인 값이 명시도 경쟁 없이 이긴다.
- */
-export const dialogPanelWidth = createVar();
+export const panelWidth = createVar();
 
 export const panel = style({
   display: "flex",
   flexDirection: "column",
-  minWidth: `min(${fallbackVar(dialogPanelWidth, minPanelWidth)}, ${availableWidth})`,
-  maxWidth: `min(${fallbackVar(dialogPanelWidth, maxPanelWidth)}, ${availableWidth})`,
+  minWidth: `min(${fallbackVar(panelWidth, minPanelWidth)}, ${availableWidth})`,
+  maxWidth: `min(${fallbackVar(panelWidth, maxPanelWidth)}, ${availableWidth})`,
   maxHeight: `calc(100dvh - ${pxToRem(32)})`,
   borderRadius: vars.scheme.semantic.radius["12"],
   border: `${vars.scheme.semantic.strokeWeight["1"]} solid ${vars.color.semantic.stroke.subtle}`,
@@ -95,10 +91,8 @@ export const panel = style({
 });
 
 /**
- * focus는 `scrollBody`가 받고 ring은 스크롤되지 않는 이 래퍼가 그린다.
- * `scrollBody`의 `::before`는 콘텐츠와 함께 스크롤되어 사라지기 때문이다.
- *
- * @see ../../utils/PSEUDO_ELEMENT_POLICY.md 의 상태 위임
+ * 포커스는 `scrollBody`가 받고 포커스 링은 이 래퍼가 그린다. `scrollBody`의 `::before`는 콘텐츠와 함께 스크롤되기 때문이다.
+ * @see ../../utils/PSEUDO_ELEMENT_POLICY.md
  */
 export const scrollRegion = style([
   focusRing({ border: "inside", interaction: "delegated" }),
@@ -153,12 +147,6 @@ export const footer = style({
   paddingBottom: vars.scheme.semantic.spacing["20"],
 });
 
-export const bodyText = style({
-  alignSelf: "stretch",
-  textAlign: "left",
-  color: vars.color.semantic.object.normal,
-});
-
 export const buttonGroup = recipe({
   base: {
     display: "flex",
@@ -179,4 +167,10 @@ export const buttonGroup = recipe({
       },
     } satisfies Record<AlertDialogButtonLayout, StyleRule>,
   },
+});
+
+export const bodyText = style({
+  alignSelf: "stretch",
+  textAlign: "left",
+  color: vars.color.semantic.object.normal,
 });

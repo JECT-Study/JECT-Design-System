@@ -3,100 +3,130 @@ import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
 import { AlertDialog } from "./AlertDialog";
-import type { AlertDialogProps } from "./alertDialog.types";
+import type { AlertDialogButtonLayout } from "./alertDialog.types";
 
 import type { CheckedState } from "@/components";
 import { BlockButton } from "@/components";
 
-const SAMPLE_HEADER = "다이얼로그 타이틀";
-const SAMPLE_BODY = "간결하게 안내하는 내용을 작성합니다. 피드백 메시지 원칙을 참조하세요.";
+const SAMPLE_TITLE = "얼럿 다이얼로그 타이틀";
+const SAMPLE_DESCRIPTION = "간결하게 안내하는 내용을 작성합니다. 피드백 메시지 원칙을 참조하세요.";
 const SAMPLE_BUTTON = "레이블";
 
-const meta: Meta<typeof AlertDialog> = {
+interface StoryArgs {
+  closeOnInteractOutside: boolean;
+  buttonLayout: AlertDialogButtonLayout;
+  width?: number;
+}
+
+const meta: Meta<StoryArgs> = {
   title: "Components/AlertDialog",
-  component: AlertDialog,
   parameters: {
     layout: "centered",
   },
   argTypes: {
-    header: {
-      control: "text",
-      description: "제목 역할의 텍스트 내용",
-    },
-    body: {
-      control: "text",
-      description: "본문 내용 역할의 텍스트 내용",
-    },
     closeOnInteractOutside: {
       control: "boolean",
       description:
-        "바깥 영역 클릭 또는 바깥 요소로의 포커스 이동 시 다이얼로그가 닫히는지 여부. Esc 키 동작에는 영향을 주지 않음",
-      table: {
-        defaultValue: { summary: "true" },
-      },
+        "`AlertDialog.Content`의 prop입니다. `true`로 설정하면 다이얼로그 바깥을 클릭하거나 바깥으로 포커스를 이동했을 때 다이얼로그가 닫힙니다. Esc 키 동작에는 영향을 주지 않습니다.",
+      table: { defaultValue: { summary: "true" } },
     },
     buttonLayout: {
       control: "inline-radio",
       options: ["horizontal", "vertical"],
-      description: "버튼 배치 방향. horizontal은 우측 정렬 md, vertical은 전체 너비 lg 세로 배치",
-      table: {
-        defaultValue: { summary: "horizontal" },
-      },
+      description:
+        "`AlertDialog.Footer`의 prop입니다. horizontal은 버튼을 가로로 나란히 배치하고, vertical은 버튼을 세로로 쌓아 너비를 가득 채웁니다.",
+      table: { defaultValue: { summary: "horizontal" } },
     },
-    primaryAction: {
-      control: "object",
-      description: "주요 위계 버튼",
-    },
-    secondaryAction: {
-      control: "object",
-      description: "두 번째 위계의 버튼(선택). 없으면 렌더링되지 않음",
-    },
-    checkboxAction: {
-      control: "object",
-      description: "본문 하단 체크박스(선택). 없으면 렌더링되지 않음",
-    },
+  },
+  args: {
+    closeOnInteractOutside: true,
+    buttonLayout: "horizontal",
   },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof AlertDialog>;
+type Story = StoryObj<StoryArgs>;
+
+interface SampleProps {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  closeOnInteractOutside?: boolean;
+  buttonLayout?: AlertDialogButtonLayout;
+  width?: number;
+  description?: string;
+  withSecondary?: boolean;
+}
+
+const Sample = ({
+  open,
+  onOpenChange,
+  closeOnInteractOutside,
+  buttonLayout,
+  width,
+  description = SAMPLE_DESCRIPTION,
+  withSecondary = false,
+}: SampleProps) => (
+  <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
+    <AlertDialog.Content closeOnInteractOutside={closeOnInteractOutside} width={width}>
+      <AlertDialog.Title>{SAMPLE_TITLE}</AlertDialog.Title>
+      <AlertDialog.Description>{description}</AlertDialog.Description>
+      <AlertDialog.Footer buttonLayout={buttonLayout}>
+        {withSecondary && (
+          <AlertDialog.Action hierarchy='secondary' onClick={() => onOpenChange?.(false)}>
+            {SAMPLE_BUTTON}
+          </AlertDialog.Action>
+        )}
+        <AlertDialog.Action onClick={() => onOpenChange?.(false)}>
+          {SAMPLE_BUTTON}
+        </AlertDialog.Action>
+      </AlertDialog.Footer>
+    </AlertDialog.Content>
+  </AlertDialog.Root>
+);
 
 export const Default: Story = {
-  args: {
-    header: SAMPLE_HEADER,
-    body: SAMPLE_BODY,
-    closeOnInteractOutside: true,
-    buttonLayout: "horizontal",
-    primaryAction: {
-      children: SAMPLE_BUTTON,
-    },
-  },
-
   render: args => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
       <>
-        <BlockButton onClick={() => setIsOpen(true)}>다이얼로그 열기</BlockButton>
-        <AlertDialog {...args} open={isOpen} onOpenChange={setIsOpen} />
+        <BlockButton onClick={() => setIsOpen(true)}>얼럿 다이얼로그 열기</BlockButton>
+        <Sample {...args} withSecondary open={isOpen} onOpenChange={setIsOpen} />
       </>
     );
   },
-
   parameters: {
     docs: {
       description: {
         story:
-          "버튼 클릭으로 다이얼로그를 열어 등장/퇴장 애니메이션과 오버레이 동작을 확인할 수 있습니다.",
+          "Action을 클릭해도 다이얼로그는 닫히지 않습니다. 닫으려면 `onClick`에서 `open`을 `false`로 변경해야 합니다.",
+      },
+      source: {
+        code: `const [open, setOpen] = useState(false);
+
+<AlertDialog.Root open={open} onOpenChange={setOpen}>
+  <AlertDialog.Trigger asChild>
+    <BlockButton>열기</BlockButton>
+  </AlertDialog.Trigger>
+  <AlertDialog.Content>
+    <AlertDialog.Title>얼럿 다이얼로그 타이틀</AlertDialog.Title>
+    <AlertDialog.Description>간결하게 안내하는 내용을 작성합니다.</AlertDialog.Description>
+    <AlertDialog.Footer>
+      <AlertDialog.Action hierarchy="secondary" onClick={() => setOpen(false)}>
+        레이블
+      </AlertDialog.Action>
+      <AlertDialog.Action onClick={() => setOpen(false)}>레이블</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
+</AlertDialog.Root>`,
       },
     },
   },
 };
 
 export const PanelWidth: Story = {
-  args: Default.args,
-  render: args => <AlertDialog {...args} open />,
+  render: args => <Sample {...args} open />,
   tags: ["!autodocs", "vrt-viewport", "vrt-mobile"],
   parameters: {
     layout: "fullscreen",
@@ -104,15 +134,15 @@ export const PanelWidth: Story = {
     docs: {
       description: {
         story:
-          "패널의 실제 포지셔닝과 너비를 확인합니다. 너비를 지정하지 않으면 400~560px 사이에서 내용에 맞춰 정해지고, 뷰포트가 좁으면 좌우 16px을 남기고 줄어듭니다.",
+          "`width`를 지정하지 않으면 내용에 따라 400~560px 사이에서 너비가 결정됩니다. 화면이 좁으면 좌우 16px의 여백을 유지하며 줄어듭니다.",
       },
     },
   },
 };
 
 export const PanelWidthFixed: Story = {
-  args: { ...Default.args, width: 720 },
-  render: args => <AlertDialog {...args} open />,
+  args: { width: 720 },
+  render: args => <Sample {...args} open />,
   tags: ["!autodocs", "vrt-viewport", "vrt-mobile"],
   parameters: {
     layout: "fullscreen",
@@ -120,26 +150,27 @@ export const PanelWidthFixed: Story = {
     docs: {
       description: {
         story:
-          "`width`로 너비를 720px에 고정한 상태입니다. 내용 길이와 무관하게 720px을 유지하고, 뷰포트가 좁으면 지정값과 무관하게 좌우 16px을 남기고 줄어듭니다.",
+          "`width`를 지정하면 내용과 관계없이 해당 너비로 고정됩니다. 화면이 좁으면 좌우 16px의 여백을 유지하며 줄어듭니다.",
       },
     },
   },
 };
 
 export const ScrollableBody: Story = {
-  args: {
-    ...Default.args,
-    body: Array.from({ length: 12 }, () => SAMPLE_BODY).join(" "),
-    secondaryAction: { children: SAMPLE_BUTTON },
-  },
-  render: args => <AlertDialog {...args} open />,
+  render: args => (
+    <Sample
+      {...args}
+      open
+      withSecondary
+      description={Array.from({ length: 12 }, () => SAMPLE_DESCRIPTION).join(" ")}
+    />
+  ),
   tags: ["!autodocs", "vrt-viewport"],
   parameters: {
     layout: "fullscreen",
     docs: {
       description: {
-        story:
-          "본문이 길어 패널이 최대 너비 560px과 최대 높이에 모두 걸린 상태입니다. 제목과 버튼은 고정되고 본문 영역만 스크롤됩니다.",
+        story: "본문이 길면 본문 영역만 스크롤되고 제목과 버튼은 고정됩니다.",
       },
     },
   },
@@ -180,40 +211,55 @@ const cellStyle: CSSProperties = {
   width: MATRIX_PANEL_WIDTH + PANEL_VIEWPORT_GUTTER,
 };
 
-const MATRIX_CELL_CLASS = "dialog-variant-cell";
+const MATRIX_CELL_CLASS = "alert-dialog-variant-cell";
 const MATRIX_STYLE = `
 .${MATRIX_CELL_CLASS} > *:not([role="dialog"]) { display: none; }
 .${MATRIX_CELL_CLASS} [role="dialog"] { position: static; transform: none; animation: none; }
 .${MATRIX_CELL_CLASS} :where(button, label)::before, .${MATRIX_CELL_CLASS} :where(button, label)::after { box-shadow: none !important; }
 `;
 
-interface MatrixCaseProps extends Omit<AlertDialogProps, "open" | "container" | "checkboxAction"> {
+interface MatrixCaseProps {
   label: string;
-  checkbox?: boolean;
+  children: (container: HTMLElement) => ReactNode;
 }
 
-const MatrixCase = ({ label, checkbox, ...props }: MatrixCaseProps) => {
+const MatrixCase = ({ label, children }: MatrixCaseProps) => {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
-  const [checked, setChecked] = useState<CheckedState>(false);
 
   return (
     <div style={caseStyle}>
       <span style={captionStyle}>{label}</span>
       <div ref={setContainer} className={MATRIX_CELL_CLASS} style={cellStyle}>
-        {container && (
-          <AlertDialog
-            open
-            modal={false}
-            container={container}
-            width={MATRIX_PANEL_WIDTH}
-            checkboxAction={
-              checkbox ? { label: SAMPLE_BUTTON, checked, onCheckedChange: setChecked } : undefined
-            }
-            {...props}
-          />
-        )}
+        {container && children(container)}
       </div>
     </div>
+  );
+};
+
+interface MatrixDialogProps {
+  container: HTMLElement;
+  buttonLayout?: AlertDialogButtonLayout;
+  children: ReactNode;
+}
+
+const MatrixDialog = ({ container, buttonLayout, children }: MatrixDialogProps) => (
+  <AlertDialog.Root open modal={false}>
+    <AlertDialog.Content container={container} width={MATRIX_PANEL_WIDTH}>
+      <AlertDialog.Title>{SAMPLE_TITLE}</AlertDialog.Title>
+      <AlertDialog.Description>{SAMPLE_DESCRIPTION}</AlertDialog.Description>
+      <AlertDialog.Footer buttonLayout={buttonLayout}>{children}</AlertDialog.Footer>
+    </AlertDialog.Content>
+  </AlertDialog.Root>
+);
+
+const CheckboxDialog = ({ container }: { container: HTMLElement }) => {
+  const [checked, setChecked] = useState<CheckedState>(false);
+
+  return (
+    <MatrixDialog container={container}>
+      <AlertDialog.Checkbox label={SAMPLE_BUTTON} checked={checked} onCheckedChange={setChecked} />
+      <AlertDialog.Action>{SAMPLE_BUTTON}</AlertDialog.Action>
+    </MatrixDialog>
   );
 };
 
@@ -227,79 +273,68 @@ const Matrix = ({ children }: { children: ReactNode }) => (
 export const WithCheckbox: Story = {
   render: () => (
     <Matrix>
-      <MatrixCase
-        label='withCheckbox=false'
-        header={SAMPLE_HEADER}
-        body={SAMPLE_BODY}
-        primaryAction={{ children: SAMPLE_BUTTON }}
-      />
-      <MatrixCase
-        label='withCheckbox=true'
-        checkbox
-        header={SAMPLE_HEADER}
-        body={SAMPLE_BODY}
-        primaryAction={{ children: SAMPLE_BUTTON }}
-      />
+      <MatrixCase label='Checkbox 없음'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action>{SAMPLE_BUTTON}</AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+      <MatrixCase label='Checkbox 있음'>
+        {container => <CheckboxDialog container={container} />}
+      </MatrixCase>
     </Matrix>
   ),
   parameters: {
     layout: "padded",
     docs: {
       description: {
-        story: "checkboxAction을 통해 본문 하단에 체크박스를 포함하는지 여부입니다.",
+        story: "`AlertDialog.Checkbox`는 항상 버튼 위에 표시됩니다.",
       },
       source: {
-        code: `const [open, setOpen] = useState(false);
-const [checked, setChecked] = useState<CheckedState>(false);
+        code: `const [checked, setChecked] = useState<CheckedState>(false);
 
-<AlertDialog
-  open={open}
-  onOpenChange={setOpen}
-  header="다이얼로그 타이틀"
-  body="간결하게 안내하는 내용을 작성합니다."
-  primaryAction={{ children: "레이블" }}
-  checkboxAction={{ label: "레이블", checked, onCheckedChange: setChecked }}
-/>`,
+<AlertDialog.Footer>
+  <AlertDialog.Checkbox label="레이블" checked={checked} onCheckedChange={setChecked} />
+  <AlertDialog.Action>레이블</AlertDialog.Action>
+</AlertDialog.Footer>`,
       },
     },
   },
 };
 
-export const WithSecondaryButton: Story = {
+export const WithSecondaryAction: Story = {
   render: () => (
     <Matrix>
-      <MatrixCase
-        label='withSecondaryButton=false'
-        header={SAMPLE_HEADER}
-        body={SAMPLE_BODY}
-        primaryAction={{ children: SAMPLE_BUTTON }}
-      />
-      <MatrixCase
-        label='withSecondaryButton=true'
-        header={SAMPLE_HEADER}
-        body={SAMPLE_BODY}
-        primaryAction={{ children: SAMPLE_BUTTON }}
-        secondaryAction={{ children: SAMPLE_BUTTON }}
-      />
+      <MatrixCase label='secondary 없음'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action>{SAMPLE_BUTTON}</AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+      <MatrixCase label='secondary 있음'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+            <AlertDialog.Action>{SAMPLE_BUTTON}</AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
     </Matrix>
   ),
   parameters: {
     layout: "padded",
     docs: {
       description: {
-        story: "secondaryAction을 통해 두 번째 위계의 버튼을 포함하는지 여부입니다.",
+        story:
+          "secondary Action은 작성 순서와 관계없이 horizontal에서는 primary 왼쪽에, vertical에서는 primary 아래에 표시됩니다.",
       },
       source: {
-        code: `const [open, setOpen] = useState(false);
-
-<AlertDialog
-  open={open}
-  onOpenChange={setOpen}
-  header="다이얼로그 타이틀"
-  body="간결하게 안내하는 내용을 작성합니다."
-  primaryAction={{ children: "레이블" }}
-  secondaryAction={{ children: "레이블" }}
-/>`,
+        code: `<AlertDialog.Footer>
+  <AlertDialog.Action hierarchy="secondary">레이블</AlertDialog.Action>
+  <AlertDialog.Action>레이블</AlertDialog.Action>
+</AlertDialog.Footer>`,
       },
     },
   },
@@ -308,22 +343,16 @@ export const WithSecondaryButton: Story = {
 export const ButtonLayout: Story = {
   render: () => (
     <Matrix>
-      <MatrixCase
-        label='buttonLayout=horizontal'
-        buttonLayout='horizontal'
-        header={SAMPLE_HEADER}
-        body={SAMPLE_BODY}
-        primaryAction={{ children: SAMPLE_BUTTON }}
-        secondaryAction={{ children: SAMPLE_BUTTON }}
-      />
-      <MatrixCase
-        label='buttonLayout=vertical'
-        buttonLayout='vertical'
-        header={SAMPLE_HEADER}
-        body={SAMPLE_BODY}
-        primaryAction={{ children: SAMPLE_BUTTON }}
-        secondaryAction={{ children: SAMPLE_BUTTON }}
-      />
+      {(["horizontal", "vertical"] as const).map(buttonLayout => (
+        <MatrixCase key={buttonLayout} label={`buttonLayout=${buttonLayout}`}>
+          {container => (
+            <MatrixDialog container={container} buttonLayout={buttonLayout}>
+              <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+              <AlertDialog.Action>{SAMPLE_BUTTON}</AlertDialog.Action>
+            </MatrixDialog>
+          )}
+        </MatrixCase>
+      ))}
     </Matrix>
   ),
   parameters: {
@@ -331,20 +360,42 @@ export const ButtonLayout: Story = {
     docs: {
       description: {
         story:
-          "buttonLayout으로 버튼 배치를 전환합니다. horizontal은 보조, 주요 버튼을 우측 정렬한 md 크기로, vertical은 주요 버튼을 위에 둔 전체 너비 lg 크기로 세로 배치합니다.",
+          "horizontal은 버튼을 오른쪽에 나란히 배치하고 primary를 가장 오른쪽에 둡니다. vertical은 버튼을 세로로 쌓고 primary를 가장 위에 둡니다.",
       },
       source: {
-        code: `const [open, setOpen] = useState(false);
+        code: `<AlertDialog.Footer buttonLayout="vertical">
+  <AlertDialog.Action hierarchy="secondary">레이블</AlertDialog.Action>
+  <AlertDialog.Action>레이블</AlertDialog.Action>
+</AlertDialog.Footer>`,
+      },
+    },
+  },
+};
 
-<AlertDialog
-  open={open}
-  onOpenChange={setOpen}
-  buttonLayout="vertical"
-  header="다이얼로그 타이틀"
-  body="간결하게 안내하는 내용을 작성합니다."
-  primaryAction={{ children: "레이블" }}
-  secondaryAction={{ children: "레이블" }}
-/>`,
+export const Feedback: Story = {
+  render: () => (
+    <Matrix>
+      <MatrixCase label='feedback=destructive'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+            <AlertDialog.Action feedback='destructive'>{SAMPLE_BUTTON}</AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+    </Matrix>
+  ),
+  parameters: {
+    layout: "padded",
+    docs: {
+      description: {
+        story: "되돌릴 수 없는 작업에는 `feedback='destructive'`를 사용합니다.",
+      },
+      source: {
+        code: `<AlertDialog.Footer>
+  <AlertDialog.Action hierarchy="secondary">레이블</AlertDialog.Action>
+  <AlertDialog.Action feedback="destructive">레이블</AlertDialog.Action>
+</AlertDialog.Footer>`,
       },
     },
   },

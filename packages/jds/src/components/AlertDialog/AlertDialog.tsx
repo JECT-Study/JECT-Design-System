@@ -1,10 +1,27 @@
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 import { clsx } from "clsx";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { forwardRef } from "react";
+import {
+  Children,
+  createContext,
+  forwardRef,
+  isValidElement,
+  useContext,
+  type ReactNode,
+} from "react";
 
 import * as styles from "./alertDialog.css";
-import type { AlertDialogProps } from "./alertDialog.types";
+import type {
+  AlertDialogActionProps,
+  AlertDialogButtonLayout,
+  AlertDialogCheckboxProps,
+  AlertDialogContentProps,
+  AlertDialogDescriptionProps,
+  AlertDialogFooterProps,
+  AlertDialogRootProps,
+  AlertDialogTitleProps,
+  AlertDialogTriggerProps,
+} from "./alertDialog.types";
 import { BlockButton } from "../Button/BlockButton";
 import { Checkbox } from "../Checkbox";
 
@@ -12,99 +29,171 @@ import { useVerticalOverflow } from "@/hooks/useVerticalOverflow";
 import { pxToRem } from "@/utils/cssUnit";
 import { getBodyClassName, getTitleClassName } from "@/utils/typography";
 
-export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(
-  (
-    {
-      header,
-      body,
-      closeOnInteractOutside = true,
-      buttonLayout = "horizontal",
-      checkboxAction,
-      primaryAction,
-      secondaryAction,
-      container,
-      width,
-      ...rest
-    },
-    ref,
-  ) => {
-    const { ref: scrollBodyRef, isOverflowing: isScrollBodyOverflowing } =
-      useVerticalOverflow<HTMLDivElement>();
+const AlertDialogRoot = (props: AlertDialogRootProps) => <DialogPrimitive.Root {...props} />;
 
+AlertDialogRoot.displayName = "AlertDialog.Root";
+
+const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTriggerProps>((props, ref) => (
+  <DialogPrimitive.Trigger ref={ref} {...props} />
+));
+
+AlertDialogTrigger.displayName = "AlertDialog.Trigger";
+
+const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
+  ({ children, closeOnInteractOutside = true, container, width }, ref) => {
     const panelStyle =
-      width == null ? undefined : assignInlineVars({ [styles.dialogPanelWidth]: pxToRem(width) });
-
-    const buttonSize = buttonLayout === "vertical" ? "lg" : "md";
-
-    const primaryButton = <BlockButton {...primaryAction} size={buttonSize} />;
-    const secondaryButton = secondaryAction ? (
-      <BlockButton
-        {...secondaryAction}
-        variant='outlined'
-        hierarchy='secondary'
-        size={buttonSize}
-      />
-    ) : null;
+      width == null ? undefined : assignInlineVars({ [styles.panelWidth]: pxToRem(width) });
 
     return (
-      <DialogPrimitive.Root {...rest}>
-        <DialogPrimitive.Portal container={container}>
-          <DialogPrimitive.Overlay className={styles.overlay} />
-          <DialogPrimitive.Content
-            ref={ref}
-            className={clsx(styles.positioner, styles.panel)}
-            style={panelStyle}
-            onInteractOutside={closeOnInteractOutside ? undefined : event => event.preventDefault()}
-          >
-            <DialogPrimitive.Title asChild>
-              <h2 className={clsx(getTitleClassName({ size: "xs" }), styles.title)}>{header}</h2>
-            </DialogPrimitive.Title>
-            <div className={styles.scrollRegion}>
-              <div
-                ref={scrollBodyRef}
-                className={styles.scrollBody}
-                tabIndex={isScrollBodyOverflowing ? 0 : undefined}
-                data-interaction-target
-              >
-                <DialogPrimitive.Description asChild>
-                  <div
-                    className={clsx(
-                      getBodyClassName({ size: "md", weight: "normal" }),
-                      styles.bodyText,
-                    )}
-                  >
-                    {body}
-                  </div>
-                </DialogPrimitive.Description>
-              </div>
-            </div>
-            <div className={styles.footer}>
-              {checkboxAction && (
-                <Checkbox
-                  checked={checkboxAction.checked}
-                  onCheckedChange={checkboxAction.onCheckedChange}
-                  label={checkboxAction.label}
-                />
-              )}
-              <div className={styles.buttonGroup({ buttonLayout })}>
-                {buttonLayout === "vertical" ? (
-                  <>
-                    {primaryButton}
-                    {secondaryButton}
-                  </>
-                ) : (
-                  <>
-                    {secondaryButton}
-                    {primaryButton}
-                  </>
-                )}
-              </div>
-            </div>
-          </DialogPrimitive.Content>
-        </DialogPrimitive.Portal>
-      </DialogPrimitive.Root>
+      <DialogPrimitive.Portal container={container}>
+        <DialogPrimitive.Overlay className={styles.overlay} />
+        <DialogPrimitive.Content
+          ref={ref}
+          className={clsx(styles.positioner, styles.panel)}
+          style={panelStyle}
+          onInteractOutside={closeOnInteractOutside ? undefined : event => event.preventDefault()}
+        >
+          {children}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
     );
   },
 );
 
-AlertDialog.displayName = "AlertDialog";
+AlertDialogContent.displayName = "AlertDialog.Content";
+
+const AlertDialogTitle = forwardRef<HTMLHeadingElement, AlertDialogTitleProps>(
+  ({ children }, ref) => (
+    <DialogPrimitive.Title asChild>
+      <h2 ref={ref} className={clsx(getTitleClassName({ size: "xs" }), styles.title)}>
+        {children}
+      </h2>
+    </DialogPrimitive.Title>
+  ),
+);
+
+AlertDialogTitle.displayName = "AlertDialog.Title";
+
+const AlertDialogDescription = forwardRef<HTMLDivElement, AlertDialogDescriptionProps>(
+  ({ children }, ref) => {
+    const { ref: scrollBodyRef, isOverflowing } = useVerticalOverflow<HTMLDivElement>();
+
+    return (
+      <div className={styles.scrollRegion}>
+        <div
+          ref={scrollBodyRef}
+          className={styles.scrollBody}
+          tabIndex={isOverflowing ? 0 : undefined}
+          data-interaction-target
+        >
+          <DialogPrimitive.Description asChild>
+            <div
+              ref={ref}
+              className={clsx(getBodyClassName({ size: "md", weight: "normal" }), styles.bodyText)}
+            >
+              {children}
+            </div>
+          </DialogPrimitive.Description>
+        </div>
+      </div>
+    );
+  },
+);
+
+AlertDialogDescription.displayName = "AlertDialog.Description";
+
+const ButtonLayoutContext = createContext<AlertDialogButtonLayout>("horizontal");
+
+type ActionSlot = "primary" | "secondary";
+
+const actionOrder = {
+  horizontal: ["secondary", "primary"],
+  vertical: ["primary", "secondary"],
+} satisfies Record<AlertDialogButtonLayout, ActionSlot[]>;
+
+const isCheckbox = (child: ReactNode) =>
+  isValidElement(child) && child.type === AlertDialogCheckbox;
+
+const getActionSlot = (child: ReactNode): ActionSlot | null => {
+  if (!isValidElement<Partial<AlertDialogActionProps>>(child)) return null;
+  if (child.type !== AlertDialogAction) return null;
+
+  return child.props.hierarchy === "secondary" ? "secondary" : "primary";
+};
+
+const sortActions = (actions: ReactNode[], buttonLayout: AlertDialogButtonLayout) => {
+  const order: ActionSlot[] = actionOrder[buttonLayout];
+  const rank = (child: ReactNode) => {
+    const slot = getActionSlot(child);
+    return slot ? order.indexOf(slot) : order.length;
+  };
+
+  return actions.sort((a, b) => rank(a) - rank(b));
+};
+
+const AlertDialogFooter = forwardRef<HTMLDivElement, AlertDialogFooterProps>(
+  ({ children, buttonLayout = "horizontal" }, ref) => {
+    const items = Children.toArray(children);
+    const checkboxes = items.filter(isCheckbox);
+    const actions = sortActions(
+      items.filter(child => !isCheckbox(child)),
+      buttonLayout,
+    );
+
+    return (
+      <ButtonLayoutContext.Provider value={buttonLayout}>
+        <div ref={ref} className={styles.footer}>
+          {checkboxes}
+          {actions.length > 0 && (
+            <div className={styles.buttonGroup({ buttonLayout })}>{actions}</div>
+          )}
+        </div>
+      </ButtonLayoutContext.Provider>
+    );
+  },
+);
+
+AlertDialogFooter.displayName = "AlertDialog.Footer";
+
+const AlertDialogCheckbox = ({ label, checked, onCheckedChange }: AlertDialogCheckboxProps) => (
+  <Checkbox label={label} checked={checked} onCheckedChange={onCheckedChange} />
+);
+
+AlertDialogCheckbox.displayName = "AlertDialog.Checkbox";
+
+const useButtonSize = () => (useContext(ButtonLayoutContext) === "vertical" ? "lg" : "md");
+
+const AlertDialogAction = forwardRef<HTMLButtonElement, AlertDialogActionProps>(
+  ({ hierarchy = "primary", feedback, ...rest }, ref) => {
+    const size = useButtonSize();
+
+    if (feedback) {
+      return <BlockButton ref={ref} {...rest} feedback={feedback} size={size} />;
+    }
+
+    const isSecondary = hierarchy === "secondary";
+
+    return (
+      <BlockButton
+        ref={ref}
+        {...rest}
+        hierarchy={hierarchy}
+        variant={isSecondary ? "outlined" : "solid"}
+        size={size}
+      />
+    );
+  },
+);
+
+AlertDialogAction.displayName = "AlertDialog.Action";
+
+export const AlertDialog = {
+  Root: AlertDialogRoot,
+  Trigger: AlertDialogTrigger,
+  Content: AlertDialogContent,
+  Title: AlertDialogTitle,
+  Description: AlertDialogDescription,
+  Footer: AlertDialogFooter,
+  Checkbox: AlertDialogCheckbox,
+  Action: AlertDialogAction,
+};
