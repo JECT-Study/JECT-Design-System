@@ -13,14 +13,14 @@ export interface CheckboxActionProps {
   onCheckedChange: (checked: CheckedState) => void;
 }
 
-export type DialogButtonLayout = "horizontal" | "vertical";
+export type AlertDialogButtonLayout = "horizontal" | "vertical";
 
 /** 포지셔닝과 애니메이션을 컴포넌트가 소유하므로 className/style 대신 조정 축만 prop으로 연다. */
-export interface DialogBaseProps {
+export interface AlertDialogBaseProps {
   header: string;
   body: ReactNode;
   closeOnInteractOutside?: boolean;
-  buttonLayout?: DialogButtonLayout;
+  buttonLayout?: AlertDialogButtonLayout;
   checkboxAction?: CheckboxActionProps;
   primaryAction: BlockButtonActionProps;
   secondaryAction?: BlockButtonActionProps;
@@ -31,4 +31,4 @@ export interface DialogBaseProps {
 
 type RadixDialogProps = Omit<Dialog.DialogProps, "children">;
 
-export type DialogProps = DialogBaseProps & RadixDialogProps;
+export type AlertDialogProps = AlertDialogBaseProps & RadixDialogProps;

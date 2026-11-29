@@ -3,7 +3,7 @@ import { recipe } from "@vanilla-extract/recipes";
 import { vars } from "tokens";
 import { focusRing, pxToRem } from "utils";
 
-import type { DialogButtonLayout } from "./dialog.types";
+import type { AlertDialogButtonLayout } from "./alertDialog.types";
 
 const restingTransform = "translate(-50%, -50%)";
 const offsetTransform = `translate(-50%, calc(-50% + ${pxToRem(60)}))`;
@@ -76,7 +76,7 @@ const maxPanelWidth = pxToRem(560);
 const availableWidth = `calc(100% - ${pxToRem(32)})`;
 
 /**
- * `Dialog`의 `width` prop이 rem으로 변환해 주입하는 비공개 변수.
+ * `AlertDialog`의 `width` prop이 rem으로 변환해 주입하는 비공개 변수.
  * panel이 fallback으로만 읽으므로 인라인 값이 명시도 경쟁 없이 이긴다.
  */
 export const dialogPanelWidth = createVar();
@@ -177,6 +177,6 @@ export const buttonGroup = recipe({
         flexDirection: "column",
         alignItems: "stretch",
       },
-    } satisfies Record<DialogButtonLayout, StyleRule>,
+    } satisfies Record<AlertDialogButtonLayout, StyleRule>,
   },
 });

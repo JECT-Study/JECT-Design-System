@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
-import { Dialog } from "./Dialog";
-import type { DialogProps } from "./dialog.types";
+import { AlertDialog } from "./AlertDialog";
+import type { AlertDialogProps } from "./alertDialog.types";
 
 import type { CheckedState } from "@/components";
 import { BlockButton } from "@/components";
@@ -12,9 +12,9 @@ const SAMPLE_HEADER = "다이얼로그 타이틀";
 const SAMPLE_BODY = "간결하게 안내하는 내용을 작성합니다. 피드백 메시지 원칙을 참조하세요.";
 const SAMPLE_BUTTON = "레이블";
 
-const meta: Meta<typeof Dialog> = {
-  title: "Components/Dialog",
-  component: Dialog,
+const meta: Meta<typeof AlertDialog> = {
+  title: "Components/AlertDialog",
+  component: AlertDialog,
   parameters: {
     layout: "centered",
   },
@@ -60,7 +60,7 @@ const meta: Meta<typeof Dialog> = {
 
 export default meta;
 
-type Story = StoryObj<typeof Dialog>;
+type Story = StoryObj<typeof AlertDialog>;
 
 export const Default: Story = {
   args: {
@@ -79,7 +79,7 @@ export const Default: Story = {
     return (
       <>
         <BlockButton onClick={() => setIsOpen(true)}>다이얼로그 열기</BlockButton>
-        <Dialog {...args} open={isOpen} onOpenChange={setIsOpen} />
+        <AlertDialog {...args} open={isOpen} onOpenChange={setIsOpen} />
       </>
     );
   },
@@ -96,7 +96,7 @@ export const Default: Story = {
 
 export const PanelWidth: Story = {
   args: Default.args,
-  render: args => <Dialog {...args} open />,
+  render: args => <AlertDialog {...args} open />,
   tags: ["!autodocs", "vrt-viewport", "vrt-mobile"],
   parameters: {
     layout: "fullscreen",
@@ -112,7 +112,7 @@ export const PanelWidth: Story = {
 
 export const PanelWidthFixed: Story = {
   args: { ...Default.args, width: 720 },
-  render: args => <Dialog {...args} open />,
+  render: args => <AlertDialog {...args} open />,
   tags: ["!autodocs", "vrt-viewport", "vrt-mobile"],
   parameters: {
     layout: "fullscreen",
@@ -132,7 +132,7 @@ export const ScrollableBody: Story = {
     body: Array.from({ length: 12 }, () => SAMPLE_BODY).join(" "),
     secondaryAction: { children: SAMPLE_BUTTON },
   },
-  render: args => <Dialog {...args} open />,
+  render: args => <AlertDialog {...args} open />,
   tags: ["!autodocs", "vrt-viewport"],
   parameters: {
     layout: "fullscreen",
@@ -187,7 +187,7 @@ const MATRIX_STYLE = `
 .${MATRIX_CELL_CLASS} :where(button, label)::before, .${MATRIX_CELL_CLASS} :where(button, label)::after { box-shadow: none !important; }
 `;
 
-interface MatrixCaseProps extends Omit<DialogProps, "open" | "container" | "checkboxAction"> {
+interface MatrixCaseProps extends Omit<AlertDialogProps, "open" | "container" | "checkboxAction"> {
   label: string;
   checkbox?: boolean;
 }
@@ -201,7 +201,7 @@ const MatrixCase = ({ label, checkbox, ...props }: MatrixCaseProps) => {
       <span style={captionStyle}>{label}</span>
       <div ref={setContainer} className={MATRIX_CELL_CLASS} style={cellStyle}>
         {container && (
-          <Dialog
+          <AlertDialog
             open
             modal={false}
             container={container}
@@ -252,7 +252,7 @@ export const WithCheckbox: Story = {
         code: `const [open, setOpen] = useState(false);
 const [checked, setChecked] = useState<CheckedState>(false);
 
-<Dialog
+<AlertDialog
   open={open}
   onOpenChange={setOpen}
   header="다이얼로그 타이틀"
@@ -292,7 +292,7 @@ export const WithSecondaryButton: Story = {
       source: {
         code: `const [open, setOpen] = useState(false);
 
-<Dialog
+<AlertDialog
   open={open}
   onOpenChange={setOpen}
   header="다이얼로그 타이틀"
@@ -336,7 +336,7 @@ export const ButtonLayout: Story = {
       source: {
         code: `const [open, setOpen] = useState(false);
 
-<Dialog
+<AlertDialog
   open={open}
   onOpenChange={setOpen}
   buttonLayout="vertical"

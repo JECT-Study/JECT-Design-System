@@ -3,8 +3,8 @@ import { clsx } from "clsx";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { forwardRef } from "react";
 
-import * as styles from "./dialog.css";
-import type { DialogProps } from "./dialog.types";
+import * as styles from "./alertDialog.css";
+import type { AlertDialogProps } from "./alertDialog.types";
 import { BlockButton } from "../Button/BlockButton";
 import { Checkbox } from "../Checkbox";
 
@@ -12,7 +12,7 @@ import { useVerticalOverflow } from "@/hooks/useVerticalOverflow";
 import { pxToRem } from "@/utils/cssUnit";
 import { getBodyClassName, getTitleClassName } from "@/utils/typography";
 
-export const Dialog = forwardRef<HTMLDivElement, DialogProps>(
+export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(
   (
     {
       header,
@@ -107,4 +107,4 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(
   },
 );
 
-Dialog.displayName = "Dialog";
+AlertDialog.displayName = "AlertDialog";
