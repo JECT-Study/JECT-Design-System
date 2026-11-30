@@ -58,3 +58,4 @@ Title, Description, Footer는 `<AlertDialog.Content>` 안에, Checkbox와 Action
 - 열릴 때 포커스 — 첫 번째 포커스 가능 요소에서 secondary Action으로 변경, secondary Action이 없거나 비활성 상태면 기존과 동일
 - 버튼 순서 — 작성 순서와 관계없이 위계에 따라 결정, horizontal에서는 primary를 가장 오른쪽, vertical에서는 가장 위에 배치, `feedback` 버튼은 primary와 같은 위치, `<AlertDialog.Checkbox>`는 항상 버튼 위에 배치
 - 컨테이너 `role` — `dialog`에서 `alertdialog`로 변경
+- 개발 모드 경고 — `<AlertDialog.Content>` 안에 `<AlertDialog.Title>`이나 `<AlertDialog.Description>`이 없거나 두 개 이상이면 콘솔에 경고 출력, 프로덕션 빌드에서는 출력하지 않음
