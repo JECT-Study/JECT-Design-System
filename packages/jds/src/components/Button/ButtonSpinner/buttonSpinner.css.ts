@@ -46,14 +46,22 @@ const headRotate = keyframes({
   "100%": { transform: "rotate(720deg)" },
 });
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
 const arc = style({
   transformBox: "view-box",
   transformOrigin: "50% 50%",
   animationDuration: "2s",
   animationTimingFunction: "ease",
   animationIterationCount: "infinite",
+  "@media": {
+    [REDUCED_MOTION]: { animationDuration: "4s", animationTimingFunction: "linear" },
+  },
 });
 
 export const tail = style([arc, { animationName: tailRotate }]);
 
-export const head = style([arc, { animationName: headRotate }]);
+export const head = style([
+  arc,
+  { animationName: headRotate, "@media": { [REDUCED_MOTION]: { animationName: tailRotate } } },
+]);
