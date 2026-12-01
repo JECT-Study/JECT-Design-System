@@ -1,4 +1,5 @@
 export * from "./Accordion";
+export * from "./AlertDialog";
 export * from "./Badge";
 export * from "./Button/BlockButton";
 export * from "./Button/IconButton";
@@ -10,7 +11,6 @@ export * from "./Chip";
 export * from "./Code";
 export * from "./DateField";
 export * from "./DatePicker";
-export * from "./Dialog";
 export * from "./Divider";
 export * from "./EmptyState";
 export * from "./File";
