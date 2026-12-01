@@ -19,6 +19,8 @@ export interface AlertDialogContentProps {
   children: ReactNode;
   /** `true`로 설정하면 바깥을 클릭하거나 바깥으로 포커스를 이동했을 때 닫힌다. Esc 키 동작에는 영향을 주지 않는다. */
   closeOnInteractOutside?: boolean;
+  /** `false`로 설정하면 Esc 키를 눌러도 닫히지 않는다. */
+  closeOnEscapeKeyDown?: boolean;
   container?: HTMLElement | null;
   /** 너비를 px 단위로 고정한다. 지정하지 않으면 내용에 따라 400~560px 사이에서 너비가 결정된다. */
   width?: number;

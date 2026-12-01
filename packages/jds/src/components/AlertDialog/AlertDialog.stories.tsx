@@ -14,6 +14,7 @@ const SAMPLE_BUTTON = "레이블";
 
 interface StoryArgs {
   closeOnInteractOutside: boolean;
+  closeOnEscapeKeyDown: boolean;
   buttonLayout: AlertDialogButtonLayout;
   width?: number;
 }
@@ -30,6 +31,12 @@ const meta: Meta<StoryArgs> = {
         "`AlertDialog.Content`의 prop입니다. `true`로 설정하면 다이얼로그 바깥을 클릭하거나 바깥으로 포커스를 이동했을 때 다이얼로그가 닫힙니다. Esc 키 동작에는 영향을 주지 않습니다.",
       table: { defaultValue: { summary: "false" } },
     },
+    closeOnEscapeKeyDown: {
+      control: "boolean",
+      description:
+        "`AlertDialog.Content`의 prop입니다. `false`로 설정하면 Esc 키를 눌러도 다이얼로그가 닫히지 않습니다.",
+      table: { defaultValue: { summary: "true" } },
+    },
     buttonLayout: {
       control: "inline-radio",
       options: ["horizontal", "vertical"],
@@ -40,6 +47,7 @@ const meta: Meta<StoryArgs> = {
   },
   args: {
     closeOnInteractOutside: false,
+    closeOnEscapeKeyDown: true,
     buttonLayout: "horizontal",
   },
 };
@@ -52,6 +60,7 @@ interface SampleProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   closeOnInteractOutside?: boolean;
+  closeOnEscapeKeyDown?: boolean;
   buttonLayout?: AlertDialogButtonLayout;
   width?: number;
   description?: string;
@@ -62,13 +71,18 @@ const Sample = ({
   open,
   onOpenChange,
   closeOnInteractOutside,
+  closeOnEscapeKeyDown,
   buttonLayout,
   width,
   description = SAMPLE_DESCRIPTION,
   withSecondary = false,
 }: SampleProps) => (
   <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
-    <AlertDialog.Content closeOnInteractOutside={closeOnInteractOutside} width={width}>
+    <AlertDialog.Content
+      closeOnInteractOutside={closeOnInteractOutside}
+      closeOnEscapeKeyDown={closeOnEscapeKeyDown}
+      width={width}
+    >
       <AlertDialog.Title>{SAMPLE_TITLE}</AlertDialog.Title>
       <AlertDialog.Description>{description}</AlertDialog.Description>
       <AlertDialog.Footer buttonLayout={buttonLayout}>
