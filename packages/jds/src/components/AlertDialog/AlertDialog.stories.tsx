@@ -401,3 +401,43 @@ export const Feedback: Story = {
     },
   },
 };
+
+export const Loading: Story = {
+  render: () => (
+    <Matrix>
+      <MatrixCase label='primary loading'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+            <AlertDialog.Action loading>{SAMPLE_BUTTON}</AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+      <MatrixCase label='destructive loading'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+            <AlertDialog.Action feedback='destructive' loading>
+              {SAMPLE_BUTTON}
+            </AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+    </Matrix>
+  ),
+  parameters: {
+    layout: "padded",
+    docs: {
+      description: {
+        story:
+          "`loading`을 지정하면 버튼 너비를 유지한 채 스피너를 표시하고 클릭을 막습니다. 다이얼로그를 닫는 시점은 `open`으로 직접 제어합니다.",
+      },
+      source: {
+        code: `<AlertDialog.Footer>
+  <AlertDialog.Action hierarchy="secondary">레이블</AlertDialog.Action>
+  <AlertDialog.Action loading>레이블</AlertDialog.Action>
+</AlertDialog.Footer>`,
+      },
+    },
+  },
+};
