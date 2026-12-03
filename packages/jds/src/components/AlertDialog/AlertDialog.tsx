@@ -102,7 +102,10 @@ const focusSecondaryAction = (event: Event) => {
 };
 
 const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
-  ({ children, closeOnInteractOutside = false, container, width }, ref) => {
+  (
+    { children, closeOnInteractOutside = false, closeOnEscapeKeyDown = true, container, width },
+    ref,
+  ) => {
     const panelStyle =
       width == null ? undefined : assignInlineVars({ [styles.panelWidth]: pxToRem(width) });
 
@@ -116,6 +119,7 @@ const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
           style={panelStyle}
           onOpenAutoFocus={focusSecondaryAction}
           onInteractOutside={closeOnInteractOutside ? undefined : event => event.preventDefault()}
+          onEscapeKeyDown={closeOnEscapeKeyDown ? undefined : event => event.preventDefault()}
         >
           <RequiredPartCheck>{children}</RequiredPartCheck>
         </DialogPrimitive.Content>
