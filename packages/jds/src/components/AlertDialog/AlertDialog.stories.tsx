@@ -14,6 +14,7 @@ const SAMPLE_BUTTON = "레이블";
 
 interface StoryArgs {
   closeOnInteractOutside: boolean;
+  closeOnEscapeKeyDown: boolean;
   buttonLayout: AlertDialogButtonLayout;
   width?: number;
 }
@@ -30,6 +31,12 @@ const meta: Meta<StoryArgs> = {
         "`AlertDialog.Content`의 prop입니다. `true`로 설정하면 다이얼로그 바깥을 클릭하거나 바깥으로 포커스를 이동했을 때 다이얼로그가 닫힙니다. Esc 키 동작에는 영향을 주지 않습니다.",
       table: { defaultValue: { summary: "false" } },
     },
+    closeOnEscapeKeyDown: {
+      control: "boolean",
+      description:
+        "`AlertDialog.Content`의 prop입니다. `false`로 설정하면 Esc 키를 눌러도 다이얼로그가 닫히지 않습니다.",
+      table: { defaultValue: { summary: "true" } },
+    },
     buttonLayout: {
       control: "inline-radio",
       options: ["horizontal", "vertical"],
@@ -40,6 +47,7 @@ const meta: Meta<StoryArgs> = {
   },
   args: {
     closeOnInteractOutside: false,
+    closeOnEscapeKeyDown: true,
     buttonLayout: "horizontal",
   },
 };
@@ -52,6 +60,7 @@ interface SampleProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   closeOnInteractOutside?: boolean;
+  closeOnEscapeKeyDown?: boolean;
   buttonLayout?: AlertDialogButtonLayout;
   width?: number;
   description?: string;
@@ -62,13 +71,18 @@ const Sample = ({
   open,
   onOpenChange,
   closeOnInteractOutside,
+  closeOnEscapeKeyDown,
   buttonLayout,
   width,
   description = SAMPLE_DESCRIPTION,
   withSecondary = false,
 }: SampleProps) => (
   <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
-    <AlertDialog.Content closeOnInteractOutside={closeOnInteractOutside} width={width}>
+    <AlertDialog.Content
+      closeOnInteractOutside={closeOnInteractOutside}
+      closeOnEscapeKeyDown={closeOnEscapeKeyDown}
+      width={width}
+    >
       <AlertDialog.Title>{SAMPLE_TITLE}</AlertDialog.Title>
       <AlertDialog.Description>{description}</AlertDialog.Description>
       <AlertDialog.Footer buttonLayout={buttonLayout}>
@@ -396,6 +410,46 @@ export const Feedback: Story = {
         code: `<AlertDialog.Footer>
   <AlertDialog.Action hierarchy="secondary">레이블</AlertDialog.Action>
   <AlertDialog.Action feedback="destructive">레이블</AlertDialog.Action>
+</AlertDialog.Footer>`,
+      },
+    },
+  },
+};
+
+export const Loading: Story = {
+  render: () => (
+    <Matrix>
+      <MatrixCase label='primary loading'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+            <AlertDialog.Action loading>{SAMPLE_BUTTON}</AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+      <MatrixCase label='destructive loading'>
+        {container => (
+          <MatrixDialog container={container}>
+            <AlertDialog.Action hierarchy='secondary'>{SAMPLE_BUTTON}</AlertDialog.Action>
+            <AlertDialog.Action feedback='destructive' loading>
+              {SAMPLE_BUTTON}
+            </AlertDialog.Action>
+          </MatrixDialog>
+        )}
+      </MatrixCase>
+    </Matrix>
+  ),
+  parameters: {
+    layout: "padded",
+    docs: {
+      description: {
+        story:
+          "`loading`을 지정하면 버튼 너비를 유지한 채 스피너를 표시하고 클릭을 막습니다. 다이얼로그를 닫는 시점은 `open`으로 직접 제어합니다.",
+      },
+      source: {
+        code: `<AlertDialog.Footer>
+  <AlertDialog.Action hierarchy="secondary">레이블</AlertDialog.Action>
+  <AlertDialog.Action loading>레이블</AlertDialog.Action>
 </AlertDialog.Footer>`,
       },
     },

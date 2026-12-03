@@ -34,7 +34,7 @@ interface BlockButtonFeedbackProps {
   variant?: never;
 }
 
-interface BlockButtonNativeProps {
+export interface BlockButtonNativeProps {
   asChild?: false;
   disabled?: boolean;
   loading?: boolean;
