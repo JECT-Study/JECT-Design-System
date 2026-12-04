@@ -6,7 +6,8 @@ import { getLabelClassName } from "utils";
 import { basicRoot, feedbackRoot, iconSizeMap } from "./labelButton.css";
 import type { LabelButtonProps } from "./labelButton.types";
 import { Icon } from "../../Icon";
-import { ButtonSpinner, buttonContent, loadingRoot } from "../ButtonSpinner";
+import { Spinner } from "../../Spinner";
+import { loadingContent, loadingRoot, loadingSpinner } from "../buttonLoading.css";
 
 export const LabelButton = forwardRef<HTMLButtonElement, LabelButtonProps>(
   (
@@ -68,8 +69,8 @@ export const LabelButton = forwardRef<HTMLButtonElement, LabelButtonProps>(
           className,
         )}
       >
-        {asChild ? content : <span className={buttonContent}>{content}</span>}
-        {isLoading && <ButtonSpinner size={iconSize} />}
+        {asChild ? content : <span className={loadingContent}>{content}</span>}
+        {isLoading && <Spinner size={iconSize} className={loadingSpinner} />}
       </Component>
     );
   },

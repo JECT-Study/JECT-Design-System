@@ -8,6 +8,7 @@ import {
   type IconButtonHierarchy,
   type IconButtonSize,
 } from "./iconButton.types";
+import { spinnerColorVar } from "../../Spinner/spinner.css";
 
 const iconButtonIconColor = createVar();
 
@@ -184,6 +185,7 @@ export const icon = style({
   },
 });
 
+// loadingRoot가 루트에 주입하는 currentColor 대신 아이콘 색을 Spinner 요소에 직접 주입한다.
 export const spinner = style({
-  color: iconButtonIconColor,
+  vars: { [spinnerColorVar]: iconButtonIconColor },
 });
