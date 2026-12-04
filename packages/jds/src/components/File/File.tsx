@@ -76,7 +76,7 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
           </span>
         </button>
 
-        {removable && !readonly && (
+        {removable && !readonly && !disabled && (
           <IconButton
             hierarchy='tertiary'
             size='sm'
