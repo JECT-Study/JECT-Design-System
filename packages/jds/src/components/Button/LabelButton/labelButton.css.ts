@@ -9,8 +9,9 @@ import type {
   LabelButtonSize,
 } from "./labelButton.types";
 import type { IconSize } from "../../Icon";
+import type { SpinnerSize } from "../../Spinner";
 
-export const iconSizeMap: Record<LabelButtonSize, IconSize> = {
+export const iconSizeMap: Record<LabelButtonSize, IconSize & SpinnerSize> = {
   lg: "md",
   md: "sm",
   sm: "xs",

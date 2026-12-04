@@ -13,7 +13,8 @@ import {
 import * as styles from "./iconButton.css";
 import type { IconButtonProps } from "./iconButton.types";
 import { Icon } from "../../Icon";
-import { ButtonSpinner, loadingRoot } from "../ButtonSpinner";
+import { Spinner } from "../../Spinner";
+import { loadingRoot, loadingSpinner } from "../buttonLoading.css";
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   (
@@ -88,7 +89,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           </Slot.Slottable>
         )}
         <Icon name={icon} size={size} className={styles.icon} />
-        {isLoading && <ButtonSpinner size={size} className={styles.spinner} />}
+        {isLoading && <Spinner size={size} className={clsx(loadingSpinner, styles.spinner)} />}
       </Component>
     );
   },

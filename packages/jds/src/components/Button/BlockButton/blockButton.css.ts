@@ -18,8 +18,9 @@ import type {
   BlockButtonVariant,
 } from "./blockButton.types";
 import type { IconSize } from "../../Icon";
+import type { SpinnerSize } from "../../Spinner";
 
-export const iconSizeMap: Record<BlockButtonSize, IconSize> = {
+export const iconSizeMap: Record<BlockButtonSize, IconSize & SpinnerSize> = {
   lg: "md",
   md: "sm",
   sm: "xs",

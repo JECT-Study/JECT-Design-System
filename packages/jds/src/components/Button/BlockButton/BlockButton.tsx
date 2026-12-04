@@ -6,7 +6,8 @@ import { getLabelClassName } from "utils";
 import { basicRoot, feedbackRoot, iconSizeMap } from "./blockButton.css";
 import type { BlockButtonProps } from "./blockButton.types";
 import { Icon } from "../../Icon";
-import { ButtonSpinner, buttonContent, loadingRoot } from "../ButtonSpinner";
+import { Spinner } from "../../Spinner";
+import { loadingContent, loadingRoot, loadingSpinner } from "../buttonLoading.css";
 
 export const BlockButton = forwardRef<HTMLButtonElement, BlockButtonProps>(
   (
@@ -69,8 +70,8 @@ export const BlockButton = forwardRef<HTMLButtonElement, BlockButtonProps>(
           className,
         )}
       >
-        {asChild ? content : <span className={buttonContent}>{content}</span>}
-        {isLoading && <ButtonSpinner size={iconSize} />}
+        {asChild ? content : <span className={loadingContent}>{content}</span>}
+        {isLoading && <Spinner size={iconSize} className={loadingSpinner} />}
       </Component>
     );
   },
