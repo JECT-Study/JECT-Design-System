@@ -9,8 +9,9 @@ import type {
   LabelButtonSize,
 } from "./labelButton.types";
 import type { IconSize } from "../../Icon";
+import type { SpinnerSize } from "../../Spinner";
 
-export const iconSizeMap: Record<LabelButtonSize, IconSize> = {
+export const iconSizeMap: Record<LabelButtonSize, IconSize & SpinnerSize> = {
   lg: "md",
   md: "sm",
   sm: "xs",
@@ -32,11 +33,11 @@ const colorsByHierarchy = {
     color: vars.color.semantic.object.boldest,
   },
   secondary: {
-    overlayColor: vars.color.semantic.object.boldest,
+    overlayColor: vars.color.semantic.fill.boldest,
     color: vars.color.semantic.object.neutral,
   },
   tertiary: {
-    overlayColor: vars.color.semantic.object.boldest,
+    overlayColor: vars.color.semantic.fill.boldest,
     color: vars.color.semantic.object.alternative,
   },
 } satisfies Record<LabelButtonHierarchy, LabelButtonPalette>;
@@ -116,7 +117,7 @@ const feedbackVariants = {
   destructive: colorVariant(feedbackColorsByIntent.destructive),
 } satisfies Record<LabelButtonFeedback, StyleRule>;
 
-const rootBase = [overlay(), focusRing(), baseStyles];
+const rootBase = [overlay({ density: "normal" }), focusRing(), baseStyles];
 
 export const basicRoot = recipe({
   base: rootBase,
