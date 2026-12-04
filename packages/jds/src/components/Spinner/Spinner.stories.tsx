@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FlexColumn, FlexRow, Label } from "@storybook-utils/layout";
+import { FlexColumn, FlexRow } from "@storybook-utils/layout";
 import { vars } from "tokens";
 
 import { Spinner } from "./Spinner";
 import { SPINNER_SIZE_OPTIONS } from "./spinner.types";
+import { sizeMap } from "../Icon/IconMap";
 
 import { getBodyClassName } from "@/utils/typography";
 
@@ -46,14 +47,16 @@ export const Default: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <FlexColumn gap='16px'>
+    <FlexRow gap='24px'>
       {[...SPINNER_SIZE_OPTIONS].reverse().map(size => (
-        <FlexRow key={size}>
-          <Label>{size}</Label>
-          <Spinner size={size} />
-        </FlexRow>
+        <FlexColumn key={size} gap='8px' style={{ alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", height: sizeMap["3xl"] }}>
+            <Spinner size={size} />
+          </div>
+          <span>{size}</span>
+        </FlexColumn>
       ))}
-    </FlexColumn>
+    </FlexRow>
   ),
 };
 
