@@ -1,10 +1,11 @@
 import { clsx } from "clsx";
-import { forwardRef } from "react";
+import { forwardRef, type MouseEvent } from "react";
 
 import * as styles from "./file.css";
 import type { FileProps } from "./file.types";
 import { IconButton } from "../Button/IconButton";
 import { Icon } from "../Icon";
+import { Spinner } from "../Spinner";
 
 import { formatFileSize } from "@/utils/formatFileSize";
 import { getLabelClassName } from "@/utils/typography";
@@ -17,37 +18,51 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
       sizeFormatter = formatFileSize,
       removable = false,
       readonly = false,
+      loading = false,
       disabled = false,
       onRemove,
+      onClick,
       className,
       style,
       ...restProps
     },
     forwardedRef,
   ) => {
-    const interactionClassName = disabled
-      ? styles.disabled
-      : readonly
-        ? styles.readonly
-        : styles.interactive;
+    const isLoading = loading && !disabled && !readonly;
+
+    const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+      if (isLoading) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      onClick?.(event);
+    };
 
     return (
       <div
-        className={clsx(styles.root, interactionClassName, className)}
+        className={clsx(styles.root, className)}
         style={style}
         data-readonly={readonly || undefined}
+        data-loading={isLoading || undefined}
         data-disabled={disabled || undefined}
       >
         <button
           ref={forwardedRef}
           {...restProps}
+          {...(isLoading && { "aria-disabled": true, "aria-busy": true })}
           type={restProps.type ?? "button"}
           disabled={disabled}
+          onClick={handleClick}
           data-interaction-target
           className={styles.mainAction}
         >
           <span className={styles.fileInfo}>
-            <Icon size='xs' name='paperclip' className={styles.icon} />
+            {isLoading ? (
+              <Spinner size='xs' className={styles.spinner} />
+            ) : (
+              <Icon size='xs' name='paperclip' className={styles.icon} />
+            )}
             <span
               className={clsx(getLabelClassName({ size: "md", weight: "subtle" }), styles.fileName)}
             >
@@ -61,7 +76,7 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
           </span>
         </button>
 
-        {removable && !readonly && (
+        {removable && !readonly && !disabled && (
           <IconButton
             hierarchy='tertiary'
             size='sm'
