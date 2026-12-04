@@ -7,6 +7,8 @@ interface BaseFileProps extends Omit<ComponentPropsWithoutRef<"button">, "childr
   /** 용량 표기에 사용할 포매터. 기본값은 `formatFileSize` */
   sizeFormatter?: (bytes: number) => string;
   readonly?: boolean;
+  /** 파일을 내려받거나 여는 요청을 처리하는 중인지 여부. `readonly`, `disabled`와 함께 쓰면 무시된다 */
+  loading?: boolean;
   disabled?: boolean;
 }
 

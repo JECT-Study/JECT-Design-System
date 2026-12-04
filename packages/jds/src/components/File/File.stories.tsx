@@ -26,6 +26,10 @@ const meta: Meta<typeof File> = {
       control: "boolean",
       description: "읽기 전용 여부",
     },
+    loading: {
+      control: "boolean",
+      description: "파일을 내려받거나 여는 요청을 처리하는 중인지 여부",
+    },
     disabled: {
       control: "boolean",
       description: "비활성화 여부",
@@ -39,6 +43,7 @@ interface FileStoryArgs {
   fileName: string;
   fileSize: number;
   readonly?: boolean;
+  loading?: boolean;
   disabled?: boolean;
   removable?: boolean;
 }
@@ -50,6 +55,7 @@ const renderFile = (args: FileStoryArgs) => (
     <File
       fileName={args.fileName}
       fileSize={args.fileSize}
+      loading={args.loading}
       disabled={args.disabled}
       onClick={() => {
         if (args.readonly) return;
@@ -147,6 +153,24 @@ export const DisabledRemovable: Story = {
     fileSize: 2.6 * 1024 * 1024,
     readonly: false,
     disabled: true,
+    removable: true,
+  },
+  render: renderFile,
+};
+
+export const Loading: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "파일을 내려받거나 여는 요청을 처리하는 동안 loading을 사용합니다. 파일명과 크기는 그대로 두고 접두 Icon 자리에 Spinner를 표시하며, 처리 중에는 클릭이 동작하지 않습니다. readonly, disabled와는 함께 사용하지 않습니다.",
+      },
+    },
+  },
+  args: {
+    fileName: "파일명.pdf",
+    fileSize: 2.6 * 1024 * 1024,
+    loading: true,
     removable: true,
   },
   render: renderFile,

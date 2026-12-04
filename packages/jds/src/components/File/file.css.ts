@@ -2,6 +2,8 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "tokens";
 import { pxToRem } from "utils";
 
+import { spinnerColorVar } from "../Spinner/spinner.css";
+
 import { focusRing } from "@/utils/focusRing.css";
 import { overlay, overlayHoverOpacity, overlayPressedOpacity } from "@/utils/overlay.css";
 
@@ -23,7 +25,7 @@ export const root = style([
         inset: LAYER_INSET,
         borderRadius: LAYER_RADIUS,
       },
-      "&[data-readonly]": {
+      "&[data-readonly], &[data-loading]": {
         vars: {
           [overlayHoverOpacity]: "0",
           [overlayPressedOpacity]: "0",
@@ -79,8 +81,16 @@ export const icon = style({
   },
 });
 
+export const spinner = style({
+  vars: { [spinnerColorVar]: vars.color.semantic.object.alternative },
+});
+
 export const interactive = style({
   cursor: "pointer",
+});
+
+export const loading = style({
+  cursor: "progress",
 });
 
 export const fileName = style({
@@ -103,7 +113,7 @@ export const fileName = style({
   "@media": {
     "(hover: hover) and (pointer: fine)": {
       selectors: {
-        [`${root}:hover:not([data-readonly]):not([data-disabled]) &`]: {
+        [`${root}:hover:not([data-readonly]):not([data-loading]):not([data-disabled]) &`]: {
           textDecorationColor: "currentColor",
         },
       },
