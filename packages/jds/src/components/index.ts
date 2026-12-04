@@ -29,6 +29,7 @@ export * from "./SegmentedControls";
 export * from "./Select";
 export * from "./SelectField";
 export * from "./Snackbar";
+export * from "./Spinner";
 export * from "./Steps";
 export * from "./SuggestionField";
 export * from "./Tabs";
