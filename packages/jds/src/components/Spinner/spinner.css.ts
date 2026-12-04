@@ -1,10 +1,17 @@
-import { keyframes, style } from "@vanilla-extract/css";
+import { createVar, fallbackVar, keyframes, style } from "@vanilla-extract/css";
 import { vars } from "tokens";
+
+/**
+ * Spinner 선 색상을 소비처에서 오버라이드하기 위한 CSS 변수.
+ *
+ * 값을 주입하지 않으면 semantic.object.bolder로 fallback된다.
+ */
+export const spinnerColorVar = createVar();
 
 export const root = style({
   display: "block",
   flexShrink: 0,
-  color: vars.color.semantic.object.bolder,
+  color: fallbackVar(spinnerColorVar, vars.color.semantic.object.bolder),
 });
 
 export const track = style({
