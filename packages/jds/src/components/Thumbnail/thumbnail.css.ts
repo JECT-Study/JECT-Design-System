@@ -43,12 +43,20 @@ const cornerStyleVariants = {
 } satisfies Record<ThumbnailCornerStyle, unknown>;
 
 // 테두리가 박스 크기를 늘리지 않고 이미지 위에 보이도록 outline을 안쪽으로 당겨 그린다.
+const outlinedBorder = `${vars.scheme.semantic.strokeWeight["1"]} solid ${thumbnailVars.borderColor}`;
+
 const appearanceVariants = {
   hollow: { border: "none" },
   outlined: {
     border: "none",
-    outline: `${vars.scheme.semantic.strokeWeight["1"]} solid ${thumbnailVars.borderColor}`,
+    outline: outlinedBorder,
     outlineOffset: `calc(${vars.scheme.semantic.strokeWeight["1"]} * -1)`,
+    selectors: {
+      // root의 focus-visible `outline: none`이 테두리까지 지우지 않도록 다시 지정한다.
+      "&:is(button, a):focus-visible": {
+        outline: outlinedBorder,
+      },
+    },
   },
 } satisfies Record<ThumbnailAppearance, unknown>;
 
