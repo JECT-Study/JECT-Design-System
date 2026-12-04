@@ -2,7 +2,8 @@ import { createVar, fallbackVar, keyframes, style } from "@vanilla-extract/css";
 import { vars } from "tokens";
 
 /**
- * Spinner 선 색상을 소비처에서 오버라이드하기 위한 CSS 변수.
+ * Spinner 선 색상을 담는 CSS 변수. 외부에서는 `color` prop으로 주입하고,
+ * JDS 내부 컴포넌트는 이 변수를 직접 지정한다.
  *
  * 값을 주입하지 않으면 semantic.object.bolder로 fallback된다.
  */

@@ -18,7 +18,7 @@ const meta = {
         component: `처리나 불러오기가 진행 중임을 알리는 인디케이터 컴포넌트입니다. 얼마나 걸릴지 알 수 없는 기다림 동안 화면이 멈추지 않았음을 보여 줍니다.
 
 - 배치를 미리 알 수 있는 영역에는 Skeleton을, \`loading\` 프로퍼티가 있는 컴포넌트는 그 프로퍼티를 사용합니다.
-- 선 색은 \`spinnerColorVar\`로 지정하며, 기본값은 \`semantic.object.bolder\`입니다.
+- 선 색은 \`color\` 프로퍼티로 지정하며, 기본값은 \`semantic.object.bolder\`입니다.
 - \`aria-hidden\`으로 렌더링되므로, 불러오는 내용은 \`role="status"\` 문구로 알리고 불러오는 영역에 \`aria-busy\`를 선언합니다.`,
       },
     },
@@ -31,6 +31,13 @@ const meta = {
       description: "컴포넌트 크기입니다. Icon과 동일한 크기 체계를 사용합니다.",
       table: {
         defaultValue: { summary: "md" },
+      },
+    },
+    color: {
+      control: "color",
+      description: "선 색상입니다.",
+      table: {
+        defaultValue: { summary: "semantic.object.bolder" },
       },
     },
   },

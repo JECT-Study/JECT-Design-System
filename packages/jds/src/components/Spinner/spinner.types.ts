@@ -6,7 +6,9 @@ export type SpinnerSize = (typeof SPINNER_SIZE_OPTIONS)[number];
 
 export interface SpinnerProps extends Omit<
   ComponentPropsWithoutRef<"svg">,
-  "children" | "aria-hidden"
+  "children" | "aria-hidden" | "color"
 > {
   size?: SpinnerSize;
+  /** 선 색상. 기본값은 `semantic.object.bolder` */
+  color?: string;
 }
