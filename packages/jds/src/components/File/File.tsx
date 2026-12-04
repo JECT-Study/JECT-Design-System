@@ -30,14 +30,6 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
   ) => {
     const isLoading = loading && !disabled && !readonly;
 
-    const interactionClassName = disabled
-      ? styles.disabled
-      : readonly
-        ? styles.readonly
-        : isLoading
-          ? styles.loading
-          : styles.interactive;
-
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
       if (isLoading) {
         event.preventDefault();
@@ -49,7 +41,7 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
 
     return (
       <div
-        className={clsx(styles.root, interactionClassName, className)}
+        className={clsx(styles.root, className)}
         style={style}
         data-readonly={readonly || undefined}
         data-loading={isLoading || undefined}
