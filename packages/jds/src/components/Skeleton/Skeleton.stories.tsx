@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { vars } from "tokens";
 import { visuallyHidden } from "utils";
 
 import { Skeleton } from "./Skeleton";
 import * as styles from "./skeleton.stories.css";
 import { Card } from "../Card";
+import { Tabs } from "../Tabs";
 
 const meta = {
   title: "Components/Skeleton",
@@ -22,16 +23,16 @@ const meta = {
   argTypes: {
     width: {
       control: "text",
-      description: "선택적 너비: 숫자(px) 또는 CSS 문자열. CSS로 지정하면 생략",
+      description: "숫자는 px로 적용합니다. 문자열은 `160px`처럼 단위를 포함해야 합니다.",
     },
     height: {
       control: "text",
-      description: "선택적 높이: 숫자(px) 또는 CSS 문자열. CSS로 지정하면 생략",
+      description: "숫자는 px로 적용합니다. 문자열은 `24px`처럼 단위를 포함해야 합니다.",
     },
     radius: {
       control: "select",
       options: Object.keys(vars.scheme.semantic.radius),
-      description: "JDS radius 토큰 키",
+      description: "JDS radius 토큰 키로 적용합니다.",
       table: { defaultValue: { summary: "8" } },
     },
   },
@@ -39,6 +40,20 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+function LoadingStatus({ message }: { message: string }) {
+  const [announcement, setAnnouncement] = useState("");
+
+  useEffect(() => {
+    setAnnouncement(message);
+  }, [message]);
+
+  return (
+    <p className={visuallyHidden} role='status'>
+      {announcement}
+    </p>
+  );
+}
 
 function ProjectSkeleton() {
   return (
@@ -76,10 +91,10 @@ function PostSkeleton() {
           </div>
         </Card.ContentGroup>
         <Card.Meta>
-          <div className={styles.captionSlot}>
+          <div className={styles.metaSlot}>
             <Skeleton className={styles.postAuthorSkeleton} />
           </div>
-          <div className={styles.captionSlot}>
+          <div className={styles.metaSlot}>
             <Skeleton className={styles.postDateSkeleton} />
           </div>
         </Card.Meta>
@@ -97,27 +112,26 @@ function BlogPostsExample() {
   return (
     <section className={styles.preview}>
       <h2 className={styles.pageTitle}>테크 블로그</h2>
-      <div className={styles.filters} role='group' aria-label='게시글 분류'>
-        {BLOG_CATEGORIES.map(label => (
-          <button
-            key={label}
-            type='button'
-            className={styles.filterChip}
-            aria-pressed={category === label}
-            onClick={() => setCategory(label)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <p className={visuallyHidden} role='status'>
-        {category} 게시글을 불러오는 중입니다.
-      </p>
-      <div className={styles.posts} role='region' aria-label='게시글 목록' aria-busy='true'>
-        {[1, 2, 3].map(postNumber => (
-          <PostSkeleton key={postNumber} />
-        ))}
-      </div>
+      <LoadingStatus message={`${category} 게시글을 불러오는 중입니다.`} />
+      <Tabs.Root
+        variant='content'
+        value={category}
+        onValueChange={setCategory}
+        className={styles.categoryTabs}
+      >
+        <Tabs.List aria-label='게시글 분류'>
+          {BLOG_CATEGORIES.map(label => (
+            <Tabs.Trigger key={label} value={label}>
+              {label}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+        <Tabs.Content value={category} className={styles.posts} aria-busy='true'>
+          {[1, 2, 3].map(postNumber => (
+            <PostSkeleton key={postNumber} />
+          ))}
+        </Tabs.Content>
+      </Tabs.Root>
     </section>
   );
 }
@@ -149,9 +163,7 @@ export const ProjectCards: Story = {
   render: () => (
     <section className={styles.preview}>
       <h2 className={styles.pageTitle}>프로젝트</h2>
-      <p className={visuallyHidden} role='status'>
-        프로젝트를 불러오는 중입니다.
-      </p>
+      <LoadingStatus message='프로젝트를 불러오는 중입니다.' />
       <div className={styles.projectGrid} role='region' aria-label='프로젝트 목록' aria-busy='true'>
         {[1, 2, 3, 4].map(projectNumber => (
           <ProjectSkeleton key={projectNumber} />
@@ -167,7 +179,7 @@ export const BlogPosts: Story = {
     docs: {
       description: {
         story:
-          "제목과 분류 필터를 유지하고 게시글 내용만 Skeleton으로 표시합니다. 필터는 로컬 선택 예시입니다.",
+          "제목과 분류 탭을 유지하고 게시글 내용만 Skeleton으로 표시합니다. 탭은 로컬 선택 예시입니다.",
       },
     },
   },
@@ -186,9 +198,7 @@ export const Members: Story = {
   render: () => (
     <section className={styles.preview}>
       <h2 className={styles.pageTitle}>운영진</h2>
-      <p className={visuallyHidden} role='status'>
-        운영진을 불러오는 중입니다.
-      </p>
+      <LoadingStatus message='운영진을 불러오는 중입니다.' />
       <div className={styles.memberGrid} role='region' aria-label='운영진 목록' aria-busy='true'>
         {MEMBER_PLACEHOLDERS.map(({ nameWidth, positionWidth }) => (
           <div className={styles.member} key={`${nameWidth}-${positionWidth}`}>

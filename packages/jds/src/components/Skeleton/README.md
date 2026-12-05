@@ -77,7 +77,7 @@ function Post() {
 
 ## 접근성과 모션
 
-Skeleton은 `aria-hidden="true"`인 빈 `div`이며 Tab 순서에 들어가지 않습니다. 로딩 영역의 `aria-busy`와 안내가 필요하면 영역당 하나의 `role="status"`를 소비처에서 제공합니다. 상태 안내는 `aria-hidden`이나 로딩 중인 `aria-busy` 영역 밖에 둡니다. 실제 스크린 리더 낭독 검증은 별도입니다.
+Skeleton은 `aria-hidden="true"`인 빈 `div`이며 Tab 순서에 들어가지 않습니다. 로딩 영역의 `aria-busy`와 안내가 필요하면 영역당 하나의 `role="status"`를 소비처에서 제공합니다. 상태 안내는 `aria-hidden`이나 로딩 중인 `aria-busy` 영역 밖에 둡니다. `role="status"` 요소는 로딩이 시작되기 전부터 마운트해 두고 문구만 바꿉니다. 안내 문구와 함께 새로 마운트하거나 Suspense fallback 안에 두면 낭독되지 않거나 로딩이 끝날 때 함께 사라질 수 있습니다. 실제 스크린 리더 낭독 검증은 별도입니다.
 
 기본 애니메이션은 1500ms 동안 왼쪽에서 오른쪽으로 이동하는 shimmer입니다. `prefers-reduced-motion: reduce`에서는 이동광과 애니메이션을 모두 제거하고 바탕색만 표시합니다. 텍스트 막대의 높이는 글자 크기에 맞추고, 줄 간격은 소비처의 레이아웃으로 유지합니다.
 
@@ -87,7 +87,7 @@ Skeleton은 `aria-hidden="true"`인 빈 `div`이며 Tab 순서에 들어가지 �
 
 - `Default`: 기본 요소와 크기/반경 Controls
 - `ProjectCards`: 프로젝트 카드 그리드. 카드 틀을 유지하고 이미지·제목·본문·캡션 자리만 대체합니다.
-- `BlogPosts`: 게시글 목록. 제목과 분류 필터는 유지하고 글 내용·메타 정보·썸네일만 대체합니다. 필터는 로컬 선택 예시이며 실제 API 요청은 없습니다.
+- `BlogPosts`: 게시글 목록. 제목과 분류 탭은 유지하고 글 내용·메타 정보·썸네일만 대체합니다. 탭은 로컬 선택 예시이며 실제 API 요청은 없습니다.
 - `Members`: 운영진 목록. 실제 원형 프로필과 같은 반경을 선택하고 이름·역할 자리만 대체합니다.
 
 리소스 예시 세 개의 크기는 모두 `skeleton.stories.css.ts`에서 지정합니다. `Default`는 편의 props의 Controls를 유지합니다.

@@ -1,6 +1,5 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 import { textStyles, vars } from "tokens";
-import { focusRing, overlay } from "utils";
 
 import { breakpoints } from "@/tokens/breakpoints";
 
@@ -56,39 +55,12 @@ export const projectCaptionSlot = style({
   minHeight: textStyles.label.xs.subtle.lineHeight,
 });
 
-export const filters = style({
+export const categoryTabs = style({
   display: "flex",
   flexShrink: 0,
-  flexWrap: "wrap",
-  gap: vars.scheme.semantic.spacing["8"],
+  flexDirection: "column",
+  gap: vars.scheme.semantic.spacing["24"],
 });
-
-export const filterChip = style([
-  focusRing(),
-  overlay({ density: "normal" }),
-  {
-    ...textStyles.label.md.normal,
-    position: "relative",
-    flexShrink: 0,
-    paddingBlock: vars.scheme.semantic.spacing["4"],
-    paddingInline: `${vars.scheme.semantic.spacing["10"]} ${vars.scheme.semantic.spacing["8"]}`,
-    border: "none",
-    boxShadow: `inset 0 0 0 ${vars.scheme.semantic.strokeWeight["1"]} ${vars.color.semantic.stroke.alpha.subtle}`,
-    borderRadius: vars.scheme.semantic.radius.max,
-    background: "transparent",
-    color: vars.color.semantic.object.normal,
-    whiteSpace: "nowrap",
-    cursor: "pointer",
-    selectors: {
-      "&::before, &::after": { inset: 0, borderRadius: "inherit" },
-      "&[aria-pressed='true']": {
-        boxShadow: `inset 0 0 0 ${vars.scheme.semantic.strokeWeight["1"]} ${vars.color.semantic.accent.alpha.subtle}`,
-        backgroundColor: vars.color.semantic.accent.alpha.subtlest,
-        color: vars.color.semantic.accent.bold,
-      },
-    },
-  },
-]);
 
 export const posts = style({
   display: "flex",
@@ -97,10 +69,10 @@ export const posts = style({
   gap: vars.scheme.semantic.spacing["24"],
 });
 
-export const captionSlot = style({
+export const metaSlot = style({
   display: "flex",
   alignItems: "center",
-  paddingBlock: vars.scheme.semantic.spacing["3"],
+  minHeight: textStyles.label.sm.normal.lineHeight,
 });
 
 export const memberGrid = style({
@@ -137,7 +109,7 @@ export const positionSlot = style({
   minHeight: textStyles.body.sm.normal.lineHeight,
 });
 
-export const projectImageSkeleton = style({ width: "100%", height: 208 });
+export const projectImageSkeleton = style({ width: "100%", aspectRatio: "3 / 2" });
 
 const titleSkeleton = style({ height: textStyles.title["1"].fontSize });
 
@@ -152,11 +124,15 @@ export const bodyLineSkeleton = style({
 export const projectBodyLastSkeleton = style([bodyLineSkeleton, { width: "min(160px, 100%)" }]);
 export const postBodyLastSkeleton = style([bodyLineSkeleton, { width: "min(300px, 100%)" }]);
 
-const captionSkeleton = style({ height: textStyles.body["2xs"].normal.fontSize });
+export const projectCaptionSkeleton = style({
+  width: 64,
+  height: textStyles.label.xs.subtle.fontSize,
+});
 
-export const projectCaptionSkeleton = style([captionSkeleton, { width: 64 }]);
-export const postAuthorSkeleton = style([captionSkeleton, { width: 40 }]);
-export const postDateSkeleton = style([captionSkeleton, { width: 100 }]);
+const metaSkeleton = style({ height: textStyles.label.sm.normal.fontSize });
+
+export const postAuthorSkeleton = style([metaSkeleton, { width: 40 }]);
+export const postDateSkeleton = style([metaSkeleton, { width: 100 }]);
 
 export const postThumbnailSkeleton = style({ width: 80, height: 80 });
 export const memberProfileSkeleton = style({ width: 120, height: 120 });
