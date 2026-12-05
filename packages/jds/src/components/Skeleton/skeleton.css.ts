@@ -5,8 +5,8 @@ import { vars } from "tokens";
 import type { SkeletonRadius } from "./skeleton.types";
 
 const shimmer = keyframes({
-  from: { backgroundPosition: "87.5% 0" },
-  to: { backgroundPosition: "12.5% 0" },
+  from: { transform: "translateX(calc(-175% / 3))" },
+  to: { transform: "translateX(calc(-25% / 3))" },
 });
 
 const radiusVariants = Object.fromEntries(
@@ -22,18 +22,28 @@ export const skeleton = recipe({
     flexShrink: 0,
     pointerEvents: "none",
     userSelect: "none",
-    backgroundImage: `linear-gradient(90deg, ${vars.color.semantic.fill.subtler} 0%, ${vars.color.semantic.fill.subtler} 41.667%, ${vars.color.semantic.fill.subtlest} 50%, ${vars.color.semantic.fill.subtler} 58.333%, ${vars.color.semantic.fill.subtler} 100%)`,
-    backgroundSize: "300% 100%",
-    backgroundRepeat: "no-repeat",
-    animationName: shimmer,
-    animationDuration: vars.environment.semantic.duration[1500],
-    animationTimingFunction: vars.environment.semantic.motion.fluent,
-    animationIterationCount: "infinite",
+    contain: "paint",
+    selectors: {
+      "&::after": {
+        content: '""',
+        position: "absolute",
+        top: 0,
+        bottom: 0,
+        left: 0,
+        width: "300%",
+        backgroundImage: `linear-gradient(90deg, ${vars.color.semantic.fill.subtler} 0%, ${vars.color.semantic.fill.subtler} 41.667%, ${vars.color.semantic.fill.subtlest} 50%, ${vars.color.semantic.fill.subtler} 58.333%, ${vars.color.semantic.fill.subtler} 100%)`,
+        animationName: shimmer,
+        animationDuration: vars.environment.semantic.duration[1500],
+        animationTimingFunction: vars.environment.semantic.motion.fluent,
+        animationIterationCount: "infinite",
+      },
+    },
     "@media": {
       "(prefers-reduced-motion: reduce)": {
-        animation: "none",
         backgroundColor: vars.color.semantic.fill.subtler,
-        backgroundImage: "none",
+        selectors: {
+          "&::after": { display: "none" },
+        },
       },
       "(forced-colors: active)": {
         outline: `${vars.scheme.semantic.strokeWeight["1"]} solid currentColor`,
