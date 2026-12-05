@@ -15,8 +15,9 @@ const meta = {
     layout: "centered",
     docs: {
       description: {
-        component:
-          "데이터를 기다리는 콘텐츠 자리를 표시합니다. 크기와 반응형은 소비처 CSS로 지정하고, `radius`로 반경을 선택합니다. 로딩 상태와 안내는 소비처에서 관리합니다.",
+        component: `데이터를 기다리는 동안 콘텐츠가 표시될 자리를 나타냅니다. 크기와 반응형은 \`className\`으로 지정합니다. \`width\`와 \`height\`는 inline style로 적용되므로 \`className\`에 지정한 동일한 속성보다 우선합니다. 따라서 미디어 쿼리로 크기를 조정하려면 두 prop을 생략합니다. \`radius\`는 실제 요소에 적용된 것과 동일한 토큰을 사용합니다.
+
+루트 요소는 \`aria-hidden="true"\`로 렌더링됩니다. 로딩 영역의 \`aria-busy\`와 \`role="status"\`를 사용하는 안내 요소는 소비처에서 제공합니다. 안내 요소는 로딩이 시작되기 전부터 마운트해 두고 문구만 변경합니다. 모션 감소 설정에서는 shimmer 애니메이션 없이 배경만 표시합니다.`,
       },
     },
   },
@@ -178,8 +179,7 @@ export const BlogPosts: Story = {
     controls: { disable: true },
     docs: {
       description: {
-        story:
-          "제목과 분류 탭을 유지하고 게시글 내용만 Skeleton으로 표시합니다. 탭은 로컬 선택 예시입니다.",
+        story: "제목과 분류 탭을 유지하고 게시글 내용만 Skeleton으로 표시합니다.",
       },
     },
   },
