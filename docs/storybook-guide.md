@@ -33,7 +33,7 @@ JDS 스토리를 추가하거나 고칠 때 따른다. 스토리는 컴포넌트
 - 소비처의 로딩 레이아웃: [Skeleton](../packages/jds/src/components/Skeleton/Skeleton.stories.tsx)
 
 ```bash
-npm run storybook:jds
+npm run storybook
 npm run type-check
 npm run lint
 npm run format:check

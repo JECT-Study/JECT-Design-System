@@ -1,5 +1,5 @@
 // 자동 생성된 디자인 토큰 - 수정 금지
-// 생성 시간: 2026. 11. 9. PM 4:53:32
+// 생성 시간: 2026. 11. 17. 오전 11:20:41
 
 export const designTokens = {
   "colorPrimitive": {
@@ -2295,7 +2295,9 @@ export const designTokens = {
         "400": "var(--primitive-time-400)",
         "450": "var(--primitive-time-450)",
         "500": "var(--primitive-time-500)",
-        "1500": "var(--primitive-time-1500)"
+        "1000": "var(--primitive-time-1000)",
+        "1500": "var(--primitive-time-1500)",
+        "2000": "var(--primitive-time-2000)"
       }
     },
     "semantic": {
@@ -2310,7 +2312,9 @@ export const designTokens = {
         "400": "var(--semantic-duration-400)",
         "450": "var(--semantic-duration-450)",
         "500": "var(--semantic-duration-500)",
-        "1500": "var(--semantic-duration-1500)"
+        "1000": "var(--semantic-duration-1000)",
+        "1500": "var(--semantic-duration-1500)",
+        "2000": "var(--semantic-duration-2000)"
       },
       "motion": {
         "fluent": "var(--semantic-motion-fluent)",

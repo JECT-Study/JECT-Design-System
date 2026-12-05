@@ -2,6 +2,8 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "tokens";
 import { pxToRem } from "utils";
 
+import { spinnerColorVar } from "../Spinner/spinner.css";
+
 import { focusRing } from "@/utils/focusRing.css";
 import { overlay, overlayHoverOpacity, overlayPressedOpacity } from "@/utils/overlay.css";
 
@@ -18,17 +20,21 @@ export const root = style([
     width: "100%",
     gap: vars.scheme.semantic.spacing["8"],
     borderRadius: LAYER_RADIUS,
+    cursor: "pointer",
     selectors: {
       "&::before, &::after": {
         inset: LAYER_INSET,
         borderRadius: LAYER_RADIUS,
       },
-      "&[data-readonly]": {
+      "&[data-readonly], &[data-loading]": {
         vars: {
           [overlayHoverOpacity]: "0",
           [overlayPressedOpacity]: "0",
         },
       },
+      "&[data-loading]": { cursor: "progress" },
+      "&[data-readonly]:not([data-disabled])": { cursor: "text" },
+      "&[data-disabled]": { cursor: "not-allowed" },
     },
   },
 ]);
@@ -79,8 +85,8 @@ export const icon = style({
   },
 });
 
-export const interactive = style({
-  cursor: "pointer",
+export const spinner = style({
+  vars: { [spinnerColorVar]: vars.color.semantic.object.alternative },
 });
 
 export const fileName = style({
@@ -103,7 +109,7 @@ export const fileName = style({
   "@media": {
     "(hover: hover) and (pointer: fine)": {
       selectors: {
-        [`${root}:hover:not([data-readonly]):not([data-disabled]) &`]: {
+        [`${root}:hover:not([data-readonly]):not([data-loading]):not([data-disabled]) &`]: {
           textDecorationColor: "currentColor",
         },
       },
@@ -118,14 +124,6 @@ export const fileName = style({
       color: vars.color.semantic.object.subtle,
     },
   },
-});
-
-export const readonly = style({
-  cursor: "text",
-});
-
-export const disabled = style({
-  cursor: "not-allowed",
 });
 
 export const fileSize = style({

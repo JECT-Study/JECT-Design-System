@@ -1,5 +1,5 @@
 // 자동 생성된 VE 토큰 계약 - 수정 금지
-// 생성 시간: 2026. 11. 9. PM 4:53:32
+// 생성 시간: 2026. 11. 17. 오전 11:20:41
 import { createGlobalThemeContract } from "@vanilla-extract/css";
 
 export const vars = createGlobalThemeContract(
@@ -1157,7 +1157,9 @@ export const vars = createGlobalThemeContract(
         "400": null,
         "450": null,
         "500": null,
-        "1500": null
+        "1000": null,
+        "1500": null,
+        "2000": null
       }
     },
     "semantic": {
@@ -1172,7 +1174,9 @@ export const vars = createGlobalThemeContract(
         "400": null,
         "450": null,
         "500": null,
-        "1500": null
+        "1000": null,
+        "1500": null,
+        "2000": null
       },
       "motion": {
         "fluent": null,
