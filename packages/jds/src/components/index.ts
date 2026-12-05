@@ -28,6 +28,7 @@ export * from "./Radio";
 export * from "./SegmentedControls";
 export * from "./Select";
 export * from "./SelectField";
+export * from "./Skeleton";
 export * from "./Snackbar";
 export * from "./Spinner";
 export * from "./Steps";
