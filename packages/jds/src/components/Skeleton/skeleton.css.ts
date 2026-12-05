@@ -35,6 +35,10 @@ export const skeleton = recipe({
         backgroundColor: vars.color.semantic.fill.subtler,
         backgroundImage: "none",
       },
+      "(forced-colors: active)": {
+        outline: `${vars.scheme.semantic.strokeWeight["1"]} solid currentColor`,
+        outlineOffset: `calc(${vars.scheme.semantic.strokeWeight["1"]} * -1)`,
+      },
     },
   },
   variants: {
