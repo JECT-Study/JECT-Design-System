@@ -105,7 +105,7 @@ export const tableItemTitle = style({
 
 export const tableItemIcon = style({
   flexShrink: 0,
-  color: vars.color.semantic.object.boldest,
+  color: vars.color.semantic.object.bold,
 });
 
 export const tableItemLabel = style({
