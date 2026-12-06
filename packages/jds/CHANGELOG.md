@@ -1,5 +1,170 @@
 # @jects/jds
 
+## 0.12.0
+
+### Minor Changes
+
+- d25eb94: **File**
+
+  `disabled`일 때는 `removable`과 관계없이 삭제 버튼을 렌더링하지 않습니다. `disabled`와 `removable`을 함께 지정하던 화면에서는 비활성 삭제 버튼이 사라집니다. 삭제가 필요한 화면은 `disabled`를 지정하지 않아야 합니다.
+
+- 90cf443: **Skeleton**
+
+  데이터를 불러오는 동안 콘텐츠 자리를 표시하는 `Skeleton`을 추가합니다. 루트는 `aria-hidden="true"`로 렌더링되므로 로딩 안내(`aria-busy`, `role="status"`)는 소비처에서 제공합니다. 기존 코드 수정은 필요하지 않습니다.
+
+  | prop        | 기본값 | 용도                                                       |
+  | ----------- | ------ | ---------------------------------------------------------- |
+  | `className` | 없음   | 크기와 반응형 CSS 연결                                     |
+  | `style`     | 없음   | 개별 스타일 지정, 크기 prop보다 우선                       |
+  | `width`     | 없음   | 숫자(px) 또는 CSS 문자열, `className`의 같은 속성보다 우선 |
+  | `height`    | 없음   | 숫자(px) 또는 CSS 문자열, `className`의 같은 속성보다 우선 |
+  | `radius`    | `"8"`  | JDS radius 토큰 키                                         |
+
+  ```tsx
+  <Skeleton className={styles.postTitleSkeleton} />
+  ```
+
+- 341270c: **Spinner**
+
+  `Spinner`를 추가합니다. 처리나 불러오기가 진행 중임을 알리는 인디케이터입니다. 기존 컴포넌트 사용 코드는 변경할 필요가 없습니다.
+  - `size` — 기본값 `md`, `Icon`과 같은 크기 체계, `2xs`부터 `3xl`까지 8단계
+  - `color` — 선 색상, 기본값 `semantic.object.bolder`
+
+  ```tsx
+  import { Spinner } from "@jects/jds";
+
+  // Spinner는 `aria-hidden`으로 렌더링되므로 불러오는 내용은 `role="status"` 문구로 알립니다.
+  <div aria-busy='true'>
+    <Spinner size='xl' />
+    <p role='status'>변경 이력을 불러오는 중</p>
+  </div>;
+  ```
+
+### Patch Changes
+
+- f47f719: **Button (BlockButton / LabelButton / IconButton)**
+
+  로딩 스피너를 `Spinner` 컴포넌트로 교체합니다. 기존 컴포넌트 사용 코드는 변경할 필요가 없습니다.
+  - 동작 줄이기 설정을 켜거나 끌 때 스피너의 두 호가 분리되어 보이던 문제 수정
+
+- c17d04c: **Checkbox (Checkbox / CheckboxGroup)**
+
+  항목의 간격, 테두리, invalid 색, 상호작용 오버레이를 변경했습니다. `variant='outlined'` 항목의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 레이블과 헬퍼 사이 간격 — 6px에서 4px로 변경
+  - `size='lg'` 컨트롤과 레이블 사이 간격 — 12px에서 10px로 변경
+  - `variant='outlined'` 항목 테두리 — `border`에서 박스 안쪽 `box-shadow`로 바꾸고 색을 `stroke.alpha.assistive`에서 `stroke.alpha.subtle`로 변경, 항목 높이와 너비 2px 감소, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - invalid 테두리 — 컨트롤과 `variant='outlined'` 항목 모두 `feedback.destructive.neutral`에서 `feedback.destructive.alpha.alternative`로 변경
+  - hover, pressed 오버레이 불투명도 — hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - `size='sm'` `variant='hollow'` 오버레이 위치 — 위아래 4px에서 3px로 변경
+
+- 48f90e9: **DatePicker**
+
+  연도와 월을 고르는 목록의 옵션 여백, 글자 색, 상호작용 오버레이를 변경했습니다. 호출부 수정은 필요하지 않으며, 목록 크기와 옵션 높이는 그대로입니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 옵션 좌우 여백 — 12px에서 10px로 변경
+  - 옵션 글자 색 — `object.bold`에서 `object.bolder`로 변경, 선택한 옵션은 `accent.normal` 유지
+  - 옵션 hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+
+- cc49a4a: **EmptyState**
+
+  버튼, 제목 색, 가로 배치 간격, `variant='dashed'` 테두리를 변경했습니다. `variant='dashed'`의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 버튼 크기 — `size='sm'`(30px)에서 `size='md'`(36px)로 변경
+  - `secondaryAction` 버튼 — `variant='outlined'`에서 `variant='solid'`로 변경
+  - 제목 색 — `object.neutral`에서 `object.normal`로 변경
+  - `layout='horizontal'`의 내용과 버튼 사이 간격 — 24px에서 28px로 변경, `layout='vertical'`은 24px 유지
+  - `variant='dashed'` 테두리 — CSS `dashed` 기본 점선에서 선 6px, 간격 4px 점선으로 변경, 박스 안쪽에 그려 크기가 2px 줄어 다른 `variant`와 같아짐, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+
+- d25eb94: **File**
+
+  `loading` prop을 추가합니다. `readonly`나 `disabled`와 함께 지정하면 `loading`은 무시됩니다. 기존 컴포넌트 사용 코드는 변경할 필요가 없습니다.
+  - `loading` — 기본값 `false`, 접두 아이콘 자리에 `Spinner` 표시, 메인 버튼의 클릭 차단과 `aria-busy`, `aria-disabled` 지정, 삭제 버튼은 그대로 동작
+
+- 48f90e9: **MultiSelectField**
+
+  옵션 목록의 여백, 테두리, 글자 색, 상호작용 오버레이를 변경했습니다. 목록 패널의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 목록 패널 여백 — 상하 10px, 좌우 4px에서 사방 10px로 변경
+  - 목록 패널 테두리 — `border`에서 박스 안쪽 `box-shadow`로 변경, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - 그룹 레이블과 옵션 좌우 여백 — 12px에서 10px로 변경, 글자 시작 위치가 패널 가장자리에서 20px
+  - 옵션 글자 색 — `object.bold`에서 `object.bolder`로 변경
+  - 옵션 캡션 — 색 `object.assistive`에서 `object.alternative`로, 레이블과의 간격 2px에서 4px로 변경, 캡션이 있는 옵션 높이 56px에서 58px
+  - 옵션 hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - 목록 패널 그림자 — `shadow.floated` 토큰 참조로 변경, 보이는 값은 같음
+
+- 48f90e9: **MultiSelect**
+
+  옵션 목록의 여백, 테두리, 글자 색, 상호작용 오버레이를 변경했습니다. 목록 패널의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 목록 패널 여백 — 상하 10px, 좌우 4px에서 사방 10px로 변경
+  - 목록 패널 테두리 — `border`에서 박스 안쪽 `box-shadow`로 변경, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - 그룹 레이블과 옵션 좌우 여백 — 12px에서 10px로 변경, 글자 시작 위치가 패널 가장자리에서 20px
+  - 옵션 글자 색 — `object.bold`에서 `object.bolder`로 변경
+  - 옵션 캡션 — 색 `object.assistive`에서 `object.alternative`로, 레이블과의 간격 2px에서 4px로 변경, 캡션이 있는 옵션 높이 56px에서 58px
+  - 옵션 hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - 목록 패널 그림자 — `shadow.floated` 토큰 참조로 변경, 보이는 값은 같음
+
+- c17d04c: **RadioGroup**
+
+  항목의 간격, 테두리, 상호작용 오버레이를 변경했습니다. `variant='outlined'` 항목의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 레이블과 헬퍼 사이 간격 — 6px에서 4px로 변경
+  - `size='lg'` 컨트롤과 레이블 사이 간격 — 12px에서 10px로 변경
+  - `variant='outlined'` 항목 테두리 — `border`에서 박스 안쪽 `box-shadow`로 변경, 항목 높이와 너비 2px 감소, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - `size='sm'` `variant='hollow'` 오버레이 위치 — 위아래 4px에서 3px로 변경
+
+- c17d04c: **SegmentedControls**
+
+  항목 테두리를 박스 안쪽에 그리도록 변경했습니다. 항목의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+  - 항목 테두리 — 모든 항목에 있던 1px `border`를 없애고, 선택된 항목만 박스 안쪽 `box-shadow`로 그리도록 변경, 항목 높이 2px 감소(`lg` 42px, `md` 36px, `sm` 30px, `xs` 24px), `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+
+- 48f90e9: **SelectField**
+
+  옵션 목록의 여백, 테두리, 글자 색, 상호작용 오버레이를 변경했습니다. 목록 패널의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 목록 패널 여백 — 상하 10px, 좌우 4px에서 사방 10px로 변경
+  - 목록 패널 테두리 — `border`에서 박스 안쪽 `box-shadow`로 변경, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - 그룹 레이블과 옵션 좌우 여백 — 12px에서 10px로 변경, 글자 시작 위치가 패널 가장자리에서 20px
+  - 옵션 글자 색 — `object.bold`에서 `object.bolder`로 변경
+  - 옵션 캡션 — 색 `object.assistive`에서 `object.alternative`로, 레이블과의 간격 2px에서 4px로 변경, 캡션이 있는 옵션 높이 56px에서 58px
+  - 옵션 hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - 목록 패널 그림자 — `shadow.floated` 토큰 참조로 변경, 보이는 값은 같음
+
+- 48f90e9: **Select**
+
+  옵션 목록의 여백, 테두리, 글자 색, 상호작용 오버레이를 변경했습니다. 목록 패널의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 목록 패널 여백 — 상하 10px, 좌우 4px에서 사방 10px로 변경
+  - 목록 패널 테두리 — `border`에서 박스 안쪽 `box-shadow`로 변경, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - 그룹 레이블과 옵션 좌우 여백 — 12px에서 10px로 변경, 글자 시작 위치가 패널 가장자리에서 20px
+  - 옵션 글자 색 — `object.bold`에서 `object.bolder`로 변경
+  - 옵션 캡션 — 색 `object.assistive`에서 `object.alternative`로, 레이블과의 간격 2px에서 4px로 변경, 캡션이 있는 옵션 높이 56px에서 58px
+  - 옵션 hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - 목록 패널 그림자 — `shadow.floated` 토큰 참조로 변경, 보이는 값은 같음
+
+- 48f90e9: **SuggestionField**
+
+  옵션 목록의 여백, 테두리, 글자 색, 상호작용 오버레이를 변경했습니다. 목록 패널의 `border`를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 목록 패널 여백 — 상하 10px, 좌우 4px에서 사방 10px로 변경
+  - 목록 패널 테두리 — `border`에서 박스 안쪽 `box-shadow`로 변경, `border`로 테두리를 덮어쓰던 스타일은 확인 필요
+  - 그룹 레이블과 옵션 좌우 여백 — 12px에서 10px로 변경, 글자 시작 위치가 패널 가장자리에서 20px
+  - 옵션 글자 색 — `object.bold`에서 `object.bolder`로 변경
+  - 옵션 캡션 — 색 `object.assistive`에서 `object.alternative`로, 레이블과의 간격 2px에서 4px로 변경, 캡션이 있는 옵션 높이 56px에서 58px
+  - 옵션 hover, pressed 오버레이 — 색 `fill.boldest`에서 `fill.bold`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - 목록 패널 그림자 — `shadow.floated` 토큰 참조로 변경, 보이는 값은 같음
+
 ## 0.11.0
 
 ### Minor Changes
