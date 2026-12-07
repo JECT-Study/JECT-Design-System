@@ -70,7 +70,6 @@ lefthook이 커밋 직전에 스테이지된 파일에만 Prettier와 ESLint를 
 - [AGENTS.md](./AGENTS.md): 공통 컨벤션
 - [docs/changeset-guide.md](./docs/changeset-guide.md): 체인지셋 작성 규약
 - [docs/type-convention.md](./docs/type-convention.md): 타입 선언 규약
-- [docs/jds-tree-shaking-verification.md](./docs/jds-tree-shaking-verification.md): JS 모듈 분리 검증
 - [packages/vrt/README.md](./packages/vrt/README.md): 시각 회귀 테스트
 
 ## 배포
