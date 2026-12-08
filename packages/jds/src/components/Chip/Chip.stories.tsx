@@ -16,6 +16,9 @@ const meta = {
     },
   },
   tags: ["autodocs"],
+  args: {
+    valueLabel: [],
+  },
   argTypes: {
     label: {
       control: "text",
