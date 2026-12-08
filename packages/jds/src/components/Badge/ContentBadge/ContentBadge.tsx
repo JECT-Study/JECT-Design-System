@@ -49,7 +49,7 @@ export const ContentBadge = forwardRef<HTMLSpanElement, ContentBadgeProps>(
           {children}
         </span>
 
-        {withIconButton && (
+        {withIconButton && !isMuted && (
           <>
             <span id={actionId} hidden>
               배지 제거
@@ -61,7 +61,6 @@ export const ContentBadge = forwardRef<HTMLSpanElement, ContentBadgeProps>(
               size={iconSize}
               hierarchy='accent'
               className={styles.icon}
-              disabled={isMuted}
               onClick={onIconClick}
             />
           </>
