@@ -3,10 +3,7 @@ import { recipe } from "@vanilla-extract/recipes";
 import { vars } from "tokens";
 import { focusRing, overlay, overlayColor, overlayColorMap, pxToRem } from "utils";
 
-import {
-  iconButtonAccentColor,
-  iconButtonAccentDisabledColor,
-} from "../Button/IconButton/iconButton.css";
+import { iconButtonAccentColor } from "../Button/IconButton/iconButton.css";
 
 const chipColorVars = {
   label: createVar(),
@@ -69,6 +66,7 @@ export const root = recipe({
     disabled: {
       true: {
         cursor: "not-allowed",
+        paddingInline: vars.scheme.semantic.spacing["10"],
         vars: {
           [chipColorVars.label]: vars.color.semantic.object.subtler,
           [chipColorVars.icon]: vars.color.semantic.object.subtler,
@@ -134,6 +132,5 @@ export const removeButton = style({
   zIndex: 1,
   vars: {
     [iconButtonAccentColor]: chipColorVars.icon,
-    [iconButtonAccentDisabledColor]: chipColorVars.icon,
   },
 });
