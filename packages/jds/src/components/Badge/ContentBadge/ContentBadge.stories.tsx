@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FlexColumn, FlexRow } from "@storybook-utils/layout";
+import { FlexColumn, FlexRow, Label } from "@storybook-utils/layout";
+import { vars } from "tokens";
 
 import { ContentBadge } from "./ContentBadge";
 import {
@@ -291,6 +292,60 @@ export const ContentBadgeWithIconButton: Story = {
         ))}
       </FlexRow>
     </FlexColumn>
+  ),
+};
+
+export const ContentBadgeTruncated: Story = {
+  argTypes: {
+    badgeStyle: {
+      control: false,
+    },
+    feedback: {
+      control: false,
+    },
+    variant: {
+      control: false,
+    },
+    withIconButton: {
+      control: false,
+    },
+  },
+  args: {
+    hierarchy: "secondary",
+    size: "md",
+    isMuted: false,
+    children: "너비가 제한되면 말줄임표로 줄어드는 레이블",
+  },
+  render: args => (
+    <FlexRow gap='32px' style={{ alignItems: "flex-start" }}>
+      {[false, true].map(withIconButton => (
+        <FlexColumn key={String(withIconButton)} gap='16px'>
+          <Label style={{ width: "auto" }}>withIconButton={String(withIconButton)}</Label>
+          <FlexColumn
+            gap='8px'
+            style={{
+              width: "200px",
+              alignItems: "flex-start",
+              padding: vars.scheme.semantic.spacing["8"],
+              border: `${vars.scheme.semantic.strokeWeight["1"]} dashed ${vars.color.semantic.stroke.alpha.assistive}`,
+            }}
+          >
+            {CONTENT_BADGE_STYLE_OPTIONS.map(badgeStyle => (
+              <ContentBadge
+                key={badgeStyle}
+                hierarchy={args.hierarchy}
+                size={args.size}
+                badgeStyle={badgeStyle}
+                isMuted={args.isMuted}
+                {...getIconButtonProps(withIconButton)}
+              >
+                {args.children}
+              </ContentBadge>
+            ))}
+          </FlexColumn>
+        </FlexColumn>
+      ))}
+    </FlexRow>
   ),
 };
 
