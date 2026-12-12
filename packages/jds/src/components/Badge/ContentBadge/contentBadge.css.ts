@@ -87,6 +87,7 @@ const root = style({
   display: "inline-flex",
   justifyContent: "center",
   alignItems: "center",
+  maxWidth: "100%",
   backgroundColor: "transparent",
   borderStyle: "solid",
   borderWidth: "0",
@@ -648,14 +649,17 @@ export const themeRoot = recipe({
 });
 
 export const label = style({
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
+  display: "block",
+  minWidth: 0,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
   cursor: "default",
   color: badgeTextColor,
 });
 
 export const icon = style({
+  flexShrink: 0,
   vars: {
     [iconButtonAccentColor]: badgeIconColor,
   },
