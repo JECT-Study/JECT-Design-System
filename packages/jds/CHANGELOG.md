@@ -1,5 +1,74 @@
 # @jects/jds
 
+## 0.13.0
+
+### Minor Changes
+
+- f081b3a: **Chip**
+
+  `disabled`일 때는 제거 버튼을 렌더링하지 않습니다. `disabled`를 지정하던 화면에서는 비활성 제거 버튼이 사라집니다. 제거가 필요한 화면은 `disabled`를 지정하지 않아야 합니다.
+  - `disabled`일 때 오른쪽 padding 변경 — 8px에서 10px, 좌우 동일
+
+- f081b3a: **Badge (ContentBadge)**
+
+  `isMuted`일 때는 `withIconButton`과 관계없이 아이콘 버튼을 렌더링하지 않습니다. `isMuted`와 `withIconButton`을 함께 지정하던 화면에서는 비활성 제거 버튼이 사라집니다. 제거가 필요한 화면은 `isMuted`를 지정하지 않아야 합니다.
+
+### Patch Changes
+
+- a3978fa: **Badge (ContentBadge)**
+
+  레이블이 한 줄로 고정되고, 부모 너비를 넘으면 말줄임표로 잘립니다. 호출부 수정은 필요하지 않습니다.
+  - 레이블 줄바꿈 제거 — 넘치는 텍스트는 말줄임표로 표시
+  - 최대 너비를 부모 너비(`100%`)로 제한
+  - 아이콘 버튼은 줄어들지 않고 크기 유지
+
+- c6449f9: **Divider**
+
+  기본 선 색과 `thickness='boldest'` 두께를 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+  - 기본 선 색 — `stroke.alpha.assistive`에서 `stroke.alpha.subtle`로 변경, `dividerColorVar`로 색을 지정한 경우는 그대로
+  - 두께 — `strokeWeight` 토큰 1, 2, 4, 6을 사용하도록 변경, `thickness='boldest'`는 8px에서 6px로 감소
+
+- bbcac11: **DropdownMenu**
+
+  항목의 숫자 배지, 상호작용 오버레이, `DropdownMenu.Tree` 펼침 버튼 색을 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `suffixBadge` 배지 스타일 — `hierarchy='secondary'` `badgeStyle='solid'`에서 `hierarchy='tertiary'` `badgeStyle='hollow'`로 변경
+  - `suffixBadge` 배지 크기 — 메뉴 크기보다 한 단계 작게 변경, 메뉴 `lg`, `md`, `sm`에서 배지 `md`, `sm`, `xs`
+  - hover, pressed 오버레이 — 색 `object.assistive`에서 `fill.normal`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - `DropdownMenu.Tree` 펼침 버튼 아이콘 색 — `object.boldest`에서 `object.neutral`로 변경
+
+- c6449f9: **LocalNavigation**
+
+  제목 색을 `object.bolder`에서 `object.boldest`로 변경했습니다. 호출부 수정은 필요하지 않습니다.
+
+- bbcac11: **Menu**
+
+  `Menu.Button`, `Menu.Anchor`의 숫자 배지와 상호작용 오버레이를 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `suffixBadge` 배지 스타일 — `hierarchy='secondary'` `badgeStyle='solid'`에서 `hierarchy='tertiary'` `badgeStyle='hollow'`로 변경
+  - `suffixBadge` 배지 크기 — 메뉴 크기보다 한 단계 작게 변경, 메뉴 `lg`, `md`, `sm`에서 배지 `md`, `sm`, `xs`
+  - hover, pressed 오버레이 — 색 `object.assistive`에서 `fill.normal`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+
+- c6449f9: **Steps**
+
+  비활성 단계의 레이블 굵기를 `bold`(520)에서 `normal`(480)로 변경했습니다. 활성 단계는 그대로 `bold`입니다. 호출부 수정은 필요하지 않습니다.
+
+- bbcac11: **Table**
+
+  `Table.RowItem`의 배지와 앞쪽 아이콘 색을 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `variant='badge'` 배지 — `hierarchy='primary'`에서 `hierarchy='secondary'`로 변경, 배경 `fill.subtle`에서 `fill.subtler`로, 글자 `object.bold`에서 `object.neutral`로 변경
+  - `variant='label'`의 `prefixIcon` 색 — 상위 요소의 글자 색을 물려받던 것에서 레이블 글자와 같은 `object.bold`로 고정
+
+- c6449f9: **Thumbnail**
+
+  `appearance='outlined'` 테두리를 이미지 위에 그리도록 변경했습니다. `border`나 `outline`으로 테두리를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+  - `appearance='outlined'` 테두리 — `border`에서 안쪽으로 당긴 `outline`으로 변경, 상자 크기는 그대로, 테두리 안쪽으로 1px씩 줄어들던 이미지가 상자 전체를 채우고 테두리가 이미지 위에 그려짐, `border`나 `outline`을 덮어쓰던 스타일은 확인 필요
+  - 기본값이 `appearance='outlined'`라 `Card`의 `variant='post'` 썸네일과 `Menu`, `DropdownMenu`의 썸네일 항목에도 같은 결과 적용
+
 ## 0.12.0
 
 ### Minor Changes
