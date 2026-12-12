@@ -346,11 +346,13 @@ export const ContentBadgeMuted: Story = {
     isMuted: {
       control: false,
     },
+    withIconButton: {
+      control: false,
+    },
   },
   args: {
     hierarchy: "secondary",
     size: "md",
-    withIconButton: false,
     children: "레이블",
   },
   render: args => (
@@ -362,7 +364,6 @@ export const ContentBadgeMuted: Story = {
           size={args.size}
           badgeStyle={badgeStyle}
           isMuted
-          {...getIconButtonProps(args.withIconButton)}
         >
           {args.children}
         </ContentBadge>
@@ -388,10 +389,12 @@ export const ContentBadgeFeedbackMuted: Story = {
     isMuted: {
       control: false,
     },
+    withIconButton: {
+      control: false,
+    },
   },
   args: {
     size: "md",
-    withIconButton: false,
     children: "레이블",
   },
   render: args => (
@@ -405,7 +408,6 @@ export const ContentBadgeFeedbackMuted: Story = {
               size={args.size}
               badgeStyle={badgeStyle}
               isMuted
-              {...getIconButtonProps(args.withIconButton)}
             >
               {args.children}
             </ContentBadge>
