@@ -6,10 +6,7 @@ import { pxToRem } from "utils";
 import { BADGE_SIZE_OPTIONS } from "../badge.types";
 import type { BadgeSize, BasicHierarchy, FeedbackVariant } from "../badge.types";
 import type { ContentBadgeStyle, ThemeVariant } from "./contentBadge.types";
-import {
-  iconButtonAccentColor,
-  iconButtonAccentDisabledColor,
-} from "../../Button/IconButton/iconButton.css";
+import { iconButtonAccentColor } from "../../Button/IconButton/iconButton.css";
 
 interface BadgeSizeConfig {
   minWidth: number;
@@ -217,12 +214,6 @@ const feedbackStyles = {
     },
   },
 } satisfies Record<ContentBadgeStyle, Record<FeedbackVariant, BadgeStyle>>;
-
-const feedbackMutedIconColors = {
-  solid: vars.color.semantic.object.static.inverse.subtle,
-  alpha: vars.color.semantic.object.subtler,
-  outlined: vars.color.semantic.object.subtler,
-} satisfies Record<ContentBadgeStyle, string>;
 
 const themeStyles = {
   solid: {
@@ -508,30 +499,6 @@ export const feedbackRoot = recipe({
       variants: { badgeStyle: "outlined", feedback: "destructive" },
       style: createBadgeStyle(feedbackStyles.outlined.destructive),
     },
-    {
-      variants: { badgeStyle: "solid", isMuted: true },
-      style: {
-        vars: {
-          [badgeIconColor]: feedbackMutedIconColors.solid,
-        },
-      },
-    },
-    {
-      variants: { badgeStyle: "alpha", isMuted: true },
-      style: {
-        vars: {
-          [badgeIconColor]: feedbackMutedIconColors.alpha,
-        },
-      },
-    },
-    {
-      variants: { badgeStyle: "outlined", isMuted: true },
-      style: {
-        vars: {
-          [badgeIconColor]: feedbackMutedIconColors.outlined,
-        },
-      },
-    },
   ],
 });
 
@@ -695,6 +662,5 @@ export const icon = style({
   flexShrink: 0,
   vars: {
     [iconButtonAccentColor]: badgeIconColor,
-    [iconButtonAccentDisabledColor]: badgeIconColor,
   },
 });

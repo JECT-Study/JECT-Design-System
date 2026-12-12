@@ -53,16 +53,17 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
           )}
         </button>
 
-        <IconButton
-          type='button'
-          icon='x'
-          size='xs'
-          hierarchy='accent'
-          aria-label={`${[label, valueLabelText].filter(Boolean).join(" ")} 제거`}
-          disabled={disabled}
-          className={styles.removeButton}
-          onClick={onRemove}
-        />
+        {!disabled && (
+          <IconButton
+            type='button'
+            icon='x'
+            size='xs'
+            hierarchy='accent'
+            aria-label={`${[label, valueLabelText].filter(Boolean).join(" ")} 제거`}
+            className={styles.removeButton}
+            onClick={onRemove}
+          />
+        )}
       </span>
     );
   },

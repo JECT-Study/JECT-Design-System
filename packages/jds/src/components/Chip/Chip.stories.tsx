@@ -16,6 +16,9 @@ const meta = {
     },
   },
   tags: ["autodocs"],
+  args: {
+    valueLabel: [],
+  },
   argTypes: {
     label: {
       control: "text",
@@ -33,7 +36,7 @@ const meta = {
     },
     disabled: {
       control: "boolean",
-      description: "비활성 되었는지의 여부입니다.",
+      description: "비활성 되었는지의 여부입니다. 비활성이면 제거 버튼을 표시하지 않습니다.",
     },
   },
 } satisfies Meta<typeof Chip>;
