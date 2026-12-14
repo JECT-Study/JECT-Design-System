@@ -38,14 +38,16 @@ const meta = {
     },
     isStretched: {
       control: "boolean",
-      description: "컴포넌트 내부에 시각적 패딩 없이 늘려져 있는지의 여부",
+      description:
+        "true이면 좌우 여백 없이 내용을 양 끝에 맞추고 hover 영역을 좌우로 16px 넓혀 그립니다. false이면 좌우 16px 여백 안에 내용을 둡니다.",
       table: {
-        defaultValue: { summary: "false" },
+        defaultValue: { summary: "true" },
       },
     },
     defaultValue: {
       control: "text",
-      description: "기본적으로 펼쳐져있는 아코디언 아이템 (multiple 모드 전용)",
+      description:
+        "처음에 펼쳐져 있을 아이템의 value. single 모드는 문자열 하나, multiple 모드는 문자열 배열",
     },
     collapsible: {
       control: "boolean",
@@ -61,6 +63,9 @@ const meta = {
     size: {
       control: "radio",
       description: "아코디언 사이즈",
+      table: {
+        defaultValue: { summary: "md" },
+      },
     },
   },
   args: {
@@ -68,7 +73,7 @@ const meta = {
     isStretched: false,
     collapsible: true,
     withPrefixIcon: "vector-square",
-    size: "lg",
+    size: "md",
   },
 } satisfies Meta<AccordionStoryArgs>;
 
@@ -106,6 +111,84 @@ export const Default: Story = {
           </Accordion.Content>
         </Accordion.Item>
       </Accordion.Root>
+    </div>
+  ),
+};
+
+const SIZES = ["lg", "md", "sm"] as const;
+
+export const Sizes: Story = {
+  name: "Size",
+  parameters: {
+    docs: {
+      description: {
+        story: `\`size\`에 따라 아이템 여백, 제목 글자, 아이콘 크기, 제목과 본문 사이 간격이 함께 바뀝니다.`,
+      },
+    },
+  },
+  render: (args: AccordionStoryArgs) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "40px", width: "500px" }}>
+      {SIZES.map(size => (
+        <Accordion.Root
+          key={size}
+          isStretched={args.isStretched}
+          size={size}
+          defaultValue='item-1'
+          type='single'
+          collapsible
+        >
+          <Accordion.Item value='item-1'>
+            <Accordion.Trigger withPrefixIcon={args.withPrefixIcon}>
+              {size} 타이틀
+            </Accordion.Trigger>
+            <Accordion.Content>
+              아코디언 콘텐츠 내용은 타이틀에 대한 상세 내용 및 설명을 포함합니다.
+            </Accordion.Content>
+          </Accordion.Item>
+        </Accordion.Root>
+      ))}
+    </div>
+  ),
+};
+
+const STRETCHED_OPTIONS = [true, false] as const;
+
+export const Stretched: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: `\`isStretched\`가 true이면 내용이 컨테이너 양 끝에 맞춰지고, hover와 focus 영역은 좌우로 16px 바깥까지 그려집니다. false이면 컨테이너 안쪽 좌우 16px 여백 안에 내용을 둡니다. 아이템에 마우스를 올려 영역 차이를 확인할 수 있습니다.`,
+      },
+    },
+  },
+  render: (args: AccordionStoryArgs) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "40px", width: "500px" }}>
+      {STRETCHED_OPTIONS.map(isStretched => (
+        <Accordion.Root
+          key={String(isStretched)}
+          isStretched={isStretched}
+          size={args.size}
+          defaultValue='item-1'
+          type='single'
+          collapsible
+        >
+          <Accordion.Item value='item-1'>
+            <Accordion.Trigger withPrefixIcon={args.withPrefixIcon}>
+              isStretched={String(isStretched)}
+            </Accordion.Trigger>
+            <Accordion.Content>
+              아코디언 콘텐츠 내용은 타이틀에 대한 상세 내용 및 설명을 포함합니다.
+            </Accordion.Content>
+          </Accordion.Item>
+
+          <Accordion.Item value='item-2'>
+            <Accordion.Trigger withPrefixIcon={args.withPrefixIcon}>타이틀</Accordion.Trigger>
+            <Accordion.Content>
+              아코디언 콘텐츠 내용은 타이틀에 대한 상세 내용 및 설명을 포함합니다.
+            </Accordion.Content>
+          </Accordion.Item>
+        </Accordion.Root>
+      ))}
     </div>
   ),
 };
@@ -158,7 +241,7 @@ export const Multiple: Story = {
   },
   render: (args: AccordionStoryArgs) => (
     <div style={{ width: "500px" }}>
-      <Accordion.Root isStretched={args.isStretched} type='multiple'>
+      <Accordion.Root isStretched={args.isStretched} type='multiple' size={args.size}>
         <Accordion.Item value='item-1'>
           <Accordion.Trigger withPrefixIcon='square-dashed'>타이틀</Accordion.Trigger>
           <Accordion.Content>
@@ -184,12 +267,12 @@ export const Multiple: Story = {
   ),
 };
 
-export const WithoutDefaultValue: Story = {
+export const WithDefaultValue: Story = {
   name: "with Default Value",
   parameters: {
     docs: {
       description: {
-        story: `\`defaultValue\`를 지정하지 않으면 모든 아이템이 닫힌 상태로 시작합니다.`,
+        story: `\`defaultValue\`에 아이템의 \`value\`를 지정하면 그 아이템이 펼쳐진 상태로 시작합니다. 지정하지 않으면 모든 아이템이 닫힌 상태로 시작합니다.`,
       },
     },
   },
@@ -197,6 +280,7 @@ export const WithoutDefaultValue: Story = {
     <div style={{ width: "500px" }}>
       <Accordion.Root
         isStretched={args.isStretched}
+        size={args.size}
         defaultValue='item-1'
         type='single'
         collapsible
@@ -239,6 +323,7 @@ export const DisabledItems: Story = {
     <div style={{ width: "500px" }}>
       <Accordion.Root
         isStretched={args.isStretched}
+        size={args.size}
         defaultValue='item-1'
         type='single'
         collapsible
