@@ -15,7 +15,7 @@ import { Icon } from "../Icon";
 import type { IconSize } from "../Icon/icon.types";
 
 import type { BodySize } from "@/utils/typography";
-import { getBodyClassName, getLabelClassName } from "@/utils/typography";
+import { getBodyClassName, getLabelClassName, getTitleClassName } from "@/utils/typography";
 
 /**
  * Accordion.Root
@@ -23,7 +23,7 @@ import { getBodyClassName, getLabelClassName } from "@/utils/typography";
  * - Context를 통해 내부 컴포넌트들에게 size와 isStretched 상태를 공유합니다.
  */
 export const AccordionRoot = forwardRef<HTMLDivElement, AccordionRootProps>(
-  ({ children, isStretched = true, size = "lg", ...restProps }, ref) => {
+  ({ children, isStretched = true, size = "md", ...restProps }, ref) => {
     return (
       <AccordionProvider value={{ isStretched, size }}>
         <AccordionPrimitive.Root ref={ref} {...restProps}>
@@ -39,13 +39,22 @@ AccordionRoot.displayName = "Accordion.Root";
 /**
  * Accordion.Item
  * - 개별 아코디언 항목을 감싸는 래퍼입니다.
+ * - 아이템 전체에 여백, 아래쪽 구분선, hover와 focus ring을 그립니다.
  */
 export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ children, ...restProps }, ref) => (
-    <AccordionPrimitive.Item ref={ref} {...restProps}>
-      {children}
-    </AccordionPrimitive.Item>
-  ),
+  ({ children, className, ...restProps }, ref) => {
+    const { isStretched, size } = useAccordionContext("Accordion.Item");
+
+    return (
+      <AccordionPrimitive.Item
+        ref={ref}
+        className={clsx(styles.item({ size, isStretched }), className)}
+        {...restProps}
+      >
+        {children}
+      </AccordionPrimitive.Item>
+    );
+  },
 );
 
 AccordionItem.displayName = "Accordion.Item";
@@ -57,25 +66,32 @@ AccordionItem.displayName = "Accordion.Item";
  */
 export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   ({ children, withPrefixIcon, className, ...restProps }, ref) => {
-    const { isStretched, size } = useAccordionContext("Accordion.Trigger");
+    const { size } = useAccordionContext("Accordion.Trigger");
 
     const iconSize = iconSizeByAccordionSizeMap[size];
 
     return (
-      <AccordionPrimitive.Header>
+      // hover와 focus ring은 Item이 그리므로 Item의 직계 자식인 heading에 상태를 위임한다.
+      <AccordionPrimitive.Header className={styles.header} data-interaction-target>
         <AccordionPrimitive.Trigger
           ref={ref}
-          className={clsx(styles.trigger({ isStretched }), className)}
+          className={clsx(styles.trigger, className)}
           {...restProps}
         >
-          <div className={styles.labelContainer}>
-            {withPrefixIcon && <Icon size={iconSize} name={withPrefixIcon} aria-hidden />}
-            <span className={clsx(getLabelClassName({ size }), styles.label)}>{children}</span>
-          </div>
+          <span className={styles.labelContainer}>
+            {withPrefixIcon && (
+              <span className={clsx(styles.iconSlot({ size }), styles.prefixIcon)}>
+                <Icon size={iconSize} name={withPrefixIcon} aria-hidden />
+              </span>
+            )}
+            <span className={clsx(titleClassNameByAccordionSizeMap[size], styles.label)}>
+              {children}
+            </span>
+          </span>
 
-          <div className={styles.chevron}>
+          <span className={clsx(styles.iconSlot({ size }), styles.chevron)}>
             <Icon size={iconSize} name='chevron-down' aria-hidden />
-          </div>
+          </span>
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
     );
@@ -83,10 +99,16 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
 );
 
 const iconSizeByAccordionSizeMap: Record<AccordionSize, IconSize> = {
-  lg: "sm",
-  md: "xs",
-  sm: "xs",
+  lg: "xl",
+  md: "lg",
+  sm: "md",
 } as const;
+
+const titleClassNameByAccordionSizeMap: Record<AccordionSize, string> = {
+  lg: getTitleClassName({ size: "xs" }),
+  md: getLabelClassName({ size: "lg", weight: "bold" }),
+  sm: getLabelClassName({ size: "md", weight: "bold" }),
+};
 
 AccordionTrigger.displayName = "Accordion.Trigger";
 
@@ -96,7 +118,7 @@ AccordionTrigger.displayName = "Accordion.Trigger";
  */
 export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
   ({ children, className, ...restProps }, ref) => {
-    const { isStretched, size } = useAccordionContext("Accordion.Content");
+    const { size } = useAccordionContext("Accordion.Content");
     const bodySize = bodySizeByAccordionSizeMap[size];
 
     return (
@@ -105,12 +127,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         className={clsx(styles.content, className)}
         {...restProps}
       >
-        <div
-          className={clsx(
-            getBodyClassName({ size: bodySize }),
-            styles.contentText({ isStretched }),
-          )}
-        >
+        <div className={clsx(getBodyClassName({ size: bodySize }), styles.contentText({ size }))}>
           {children}
         </div>
       </AccordionPrimitive.Content>
@@ -121,7 +138,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
 const bodySizeByAccordionSizeMap: Record<AccordionSize, BodySize> = {
   lg: "lg",
   md: "md",
-  sm: "xs",
+  sm: "sm",
 } as const;
 
 AccordionContent.displayName = "Accordion.Content";
