@@ -60,7 +60,7 @@ const paddingBlockBySize = {
  */
 export const trigger = recipe({
   base: [
-    overlay({ hierarchy: "tertiary", density: "normal" }),
+    overlay({ hierarchy: "primary", density: "normal" }),
     focusRing({ border: "inside" }),
     {
       position: "relative",
