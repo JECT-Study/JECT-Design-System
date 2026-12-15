@@ -4,7 +4,7 @@ import { pxToRem } from "utils";
 
 import { vars } from "../../../tokens/vars.css";
 import { focusRing } from "../../../utils/focusRing.css";
-import { overlay as overlayInteraction, overlayColor } from "../../../utils/overlay.css";
+import { overlay as overlayInteraction } from "../../../utils/overlay.css";
 import { CARD_PART_CAPTION, CARD_PART_OVERLAY } from "../card.types";
 
 const titleColor = createVar();
@@ -28,19 +28,13 @@ export const root = recipe({
     },
     selectors: {
       "&[data-interactive]:not([data-disabled])": {
-        transition: `transform ${vars.environment.semantic.duration[150]} ${vars.environment.semantic.motion.fluent}, box-shadow ${vars.environment.semantic.duration[150]} ${vars.environment.semantic.motion.fluent}`,
+        transition: `box-shadow ${vars.environment.semantic.duration[150]} ${vars.environment.semantic.motion.fluent}`,
       },
       "&[data-interactive]:not([data-disabled]):hover": {
-        transform: "translateY(-2px)",
         boxShadow: vars.environment.semantic.shadow.raised,
-      },
-      "&[data-interactive]:not([data-disabled]):active": {
-        transform: "translateY(0)",
-        transition: "none",
       },
       [`&[data-interactive]:not([data-disabled]):has([data-part='${CARD_PART_OVERLAY}']:focus-visible)`]:
         {
-          transform: "translateY(-2px)",
           boxShadow: vars.environment.semantic.shadow.raised,
         },
     },
@@ -55,12 +49,22 @@ export const root = recipe({
         minWidth: pxToRem(240),
         borderRadius: vars.scheme.semantic.radius[12],
         backgroundColor: vars.color.semantic.surface.shallow,
-        /*
-         * 디자인 치수가 stroke를 제외한 값이라 border로 그리면 border-box 안쪽이 그만큼 줄어든다.
-         * outline은 레이아웃 박스를 차지하지 않아 안쪽 높이를 그대로 둔다.
-         */
-        outline: `1px solid ${vars.color.semantic.stroke.subtle}`,
         boxShadow: vars.environment.semantic.shadow.embossed,
+        /*
+         * 외곽선은 피그마처럼 상자 안쪽에 그린다. root에 border를 두면 안쪽 치수가 줄고, 안쪽 outline은
+         * 썸네일 이미지에 가려진다. 그래서 레이아웃 박스를 차지하지 않는 `::after`를 자식보다 위에 겹친다.
+         * root는 상호작용을 받지 않으므로 pseudo를 써도 정책과 충돌하지 않는다. 상호작용은 Card.Overlay가 받는다.
+         */
+        selectors: {
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            inset: 0,
+            borderRadius: "inherit",
+            border: `1px solid ${vars.color.semantic.stroke.subtle}`,
+            pointerEvents: "none",
+          },
+        },
       },
       post: {
         selectors: {
@@ -86,6 +90,10 @@ export const root = recipe({
     },
   },
   compoundVariants: [
+    {
+      variants: { variant: "plate", isDisabled: true },
+      style: { boxShadow: "none" },
+    },
     {
       variants: { variant: "post", layout: "vertical" },
       style: { gap: vars.scheme.semantic.spacing[16] },
@@ -281,16 +289,17 @@ const overlayBase = style({
   appearance: "none",
   background: "none",
   padding: 0,
-  vars: {
-    [overlayColor]: vars.color.semantic.object.assistive,
-  },
   selectors: {
     "&::before, &::after": { inset: 0, borderRadius: "inherit" },
   },
 });
 
 export const overlay = recipe({
-  base: [overlayInteraction(), focusRing(), overlayBase],
+  base: [
+    overlayInteraction({ hierarchy: "tertiary", density: "normal" }),
+    focusRing(),
+    overlayBase,
+  ],
   variants: {
     variant: {
       plate: {
@@ -299,7 +308,7 @@ export const overlay = recipe({
       },
       post: {
         inset: `calc(${vars.scheme.semantic.spacing[12]} * -1)`,
-        borderRadius: vars.scheme.semantic.radius[10],
+        borderRadius: vars.scheme.semantic.radius[12],
       },
     },
     isDisabled: {
