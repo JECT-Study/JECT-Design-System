@@ -39,16 +39,16 @@ AccordionRoot.displayName = "Accordion.Root";
 /**
  * Accordion.Item
  * - 개별 아코디언 항목을 감싸는 래퍼입니다.
- * - 아이템 전체에 여백, 아래쪽 구분선, hover와 focus ring을 그립니다.
+ * - 아래쪽 구분선을 그리고, stretched가 아니면 좌우 여백을 둡니다.
  */
 export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(
   ({ children, className, ...restProps }, ref) => {
-    const { isStretched, size } = useAccordionContext("Accordion.Item");
+    const { isStretched } = useAccordionContext("Accordion.Item");
 
     return (
       <AccordionPrimitive.Item
         ref={ref}
-        className={clsx(styles.item({ size, isStretched }), className)}
+        className={clsx(styles.item({ isStretched }), className)}
         {...restProps}
       >
         {children}
@@ -71,16 +71,15 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
     const iconSize = iconSizeByAccordionSizeMap[size];
 
     return (
-      // hover와 focus ring은 Item이 그리므로 Item의 직계 자식인 heading에 상태를 위임한다.
-      <AccordionPrimitive.Header className={styles.header} data-interaction-target>
+      <AccordionPrimitive.Header className={styles.header}>
         <AccordionPrimitive.Trigger
           ref={ref}
-          className={clsx(styles.trigger, className)}
+          className={clsx(styles.trigger({ size }), className)}
           {...restProps}
         >
           <span className={styles.labelContainer}>
             {withPrefixIcon && (
-              <span className={clsx(styles.iconSlot({ size }), styles.prefixIcon)}>
+              <span className={styles.iconSlot({ size })}>
                 <Icon size={iconSize} name={withPrefixIcon} aria-hidden />
               </span>
             )}

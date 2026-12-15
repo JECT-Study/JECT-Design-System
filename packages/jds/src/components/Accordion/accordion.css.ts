@@ -7,7 +7,8 @@ import type { AccordionSize } from "./accordion.types";
 
 const motionTransition = `${vars.environment.semantic.duration["300"]} ${vars.environment.semantic.motion.fluent}`;
 
-const STRETCHED_LAYER_INSET = `0 calc(${vars.scheme.semantic.spacing["16"]} * -1)`;
+// hover와 focus ring은 제목 영역 좌우로 16px 넓혀 그린다. stretched면 아이템 밖으로, 아니면 아이템 좌우 여백까지 덮는다.
+const LAYER_INSET = `0 calc(${vars.scheme.semantic.spacing["16"]} * -1)`;
 
 export const root = style({
   display: "flex",
@@ -15,51 +16,27 @@ export const root = style({
   width: "100%",
 });
 
-/**
- * hover, focus ring은 아이템 전체에 그린다. 실제 조작은 heading 안의 trigger가 받으므로 heading에 상태를 위임한다.
- * @see ../../utils/PSEUDO_ELEMENT_POLICY.md
- */
-const itemBase = style({
-  position: "relative",
-  display: "flex",
-  flexDirection: "column",
-  // 구분선은 레이아웃 박스를 차지하지 않도록 아래쪽 한 면만 inset box-shadow로 그린다.
-  boxShadow: `inset 0 calc(${vars.scheme.semantic.strokeWeight["1"]} * -1) 0 ${vars.color.semantic.stroke.alpha.subtle}`,
-  "@media": {
-    // 고대비 모드는 box-shadow를 지우므로 border로 구분선을 되살린다.
-    "(forced-colors: active)": {
-      borderBottom: `${vars.scheme.semantic.strokeWeight["1"]} solid currentColor`,
+export const item = recipe({
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    // 구분선은 레이아웃 박스를 차지하지 않도록 아래쪽 한 면만 inset box-shadow로 그린다.
+    boxShadow: `inset 0 calc(${vars.scheme.semantic.strokeWeight["1"]} * -1) 0 ${vars.color.semantic.stroke.alpha.subtle}`,
+    "@media": {
+      // 고대비 모드는 box-shadow를 지우므로 border로 구분선을 되살린다.
+      "(forced-colors: active)": {
+        borderBottom: `${vars.scheme.semantic.strokeWeight["1"]} solid currentColor`,
+      },
     },
   },
-  selectors: {
-    // ::before = focusRing, ::after = overlay
-    "&::before, &::after": { inset: 0, borderRadius: 0 },
-  },
-});
-
-export const item = recipe({
-  base: [
-    overlay({ hierarchy: "tertiary", density: "normal", interaction: "delegated" }),
-    focusRing({ border: "inside", interaction: "delegated" }),
-    itemBase,
-  ],
   variants: {
-    size: {
-      lg: { paddingBlock: vars.scheme.semantic.spacing["20"] },
-      md: { paddingBlock: vars.scheme.semantic.spacing["16"] },
-      sm: { paddingBlock: vars.scheme.semantic.spacing["16"] },
-    } satisfies Record<AccordionSize, StyleRule>,
     isStretched: {
-      // 내용은 양 끝에 붙이고, hover와 focus ring은 좌우로 넓혀 그린다.
-      true: {
-        paddingInline: vars.scheme.semantic.spacing["0"],
-        selectors: { "&::before, &::after": { inset: STRETCHED_LAYER_INSET } },
-      },
+      // stretched면 내용을 양 끝에 붙이고, 아니면 좌우 16px 안쪽에 둔다.
+      true: { paddingInline: vars.scheme.semantic.spacing["0"] },
       false: { paddingInline: vars.scheme.semantic.spacing["16"] },
     },
   },
   defaultVariants: {
-    size: "md",
     isStretched: true,
   },
 });
@@ -70,21 +47,51 @@ export const header = style({
   font: "inherit",
 });
 
-export const trigger = style({
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "flex-start",
-  gap: vars.scheme.semantic.spacing["16"],
-  width: "100%",
-  textAlign: "left",
-  cursor: "pointer",
-  color: vars.color.semantic.object.bolder,
-  selectors: {
-    "&[data-disabled]": {
-      pointerEvents: "none",
-      cursor: "default",
-      color: vars.color.semantic.object.subtler,
+// 위아래 여백을 trigger에 두어, hover가 보이는 곳을 모두 눌러서 열고 닫을 수 있게 한다.
+const paddingBlockBySize = {
+  lg: vars.scheme.semantic.spacing["20"],
+  md: vars.scheme.semantic.spacing["16"],
+  sm: vars.scheme.semantic.spacing["16"],
+} satisfies Record<AccordionSize, string>;
+
+/**
+ * hover와 focus ring은 본문이 아니라 제목 영역인 trigger에만 그린다.
+ * @see ../../utils/PSEUDO_ELEMENT_POLICY.md
+ */
+export const trigger = recipe({
+  base: [
+    overlay({ hierarchy: "tertiary", density: "normal" }),
+    focusRing({ border: "inside" }),
+    {
+      position: "relative",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+      gap: vars.scheme.semantic.spacing["16"],
+      width: "100%",
+      textAlign: "left",
+      cursor: "pointer",
+      color: vars.color.semantic.object.bolder,
+      selectors: {
+        // ::before = focusRing, ::after = overlay
+        "&::before, &::after": { inset: LAYER_INSET, borderRadius: 0 },
+        "&[data-disabled]": {
+          pointerEvents: "none",
+          cursor: "default",
+          color: vars.color.semantic.object.subtler,
+        },
+      },
     },
+  ],
+  variants: {
+    size: {
+      lg: { paddingBlock: paddingBlockBySize.lg },
+      md: { paddingBlock: paddingBlockBySize.md },
+      sm: { paddingBlock: paddingBlockBySize.sm },
+    } satisfies Record<AccordionSize, StyleRule>,
+  },
+  defaultVariants: {
+    size: "md",
   },
 });
 
@@ -124,15 +131,6 @@ export const iconSlot = recipe({
   },
   defaultVariants: {
     size: "md",
-  },
-});
-
-// 피그마는 비활성일 때 앞 아이콘만 제목, chevron, 본문(`object.subtler`)보다 한 단계 진한 `object.subtle`을 쓴다.
-export const prefixIcon = style({
-  selectors: {
-    [`${trigger}[data-disabled] &`]: {
-      color: vars.color.semantic.object.subtle,
-    },
   },
 });
 
@@ -176,16 +174,16 @@ export const content = style({
   },
 });
 
-// 제목과 본문 사이 간격은 접히는 영역 안에 두어, 펼치고 접을 때 높이와 함께 움직이게 한다.
+// 아래쪽 여백은 접히는 영역 안에 두어, 펼치고 접을 때 높이와 함께 움직이게 한다.
 export const contentText = recipe({
   base: {
     textAlign: "left",
   },
   variants: {
     size: {
-      lg: { paddingTop: vars.scheme.semantic.spacing["10"] },
-      md: { paddingTop: vars.scheme.semantic.spacing["8"] },
-      sm: { paddingTop: vars.scheme.semantic.spacing["6"] },
+      lg: { paddingBottom: paddingBlockBySize.lg },
+      md: { paddingBottom: paddingBlockBySize.md },
+      sm: { paddingBottom: paddingBlockBySize.sm },
     } satisfies Record<AccordionSize, StyleRule>,
   },
   defaultVariants: {
