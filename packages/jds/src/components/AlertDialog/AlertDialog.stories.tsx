@@ -149,7 +149,7 @@ export const PanelWidth: Story = {
     docs: {
       description: {
         story:
-          "`width`를 지정하지 않으면 내용에 따라 400~560px 사이에서 너비가 결정됩니다. 화면이 좁으면 좌우 16px의 여백을 유지하며 줄어듭니다.",
+          "`width`를 지정하지 않으면 내용과 관계없이 400px입니다. 화면이 좁으면 좌우 16px의 여백을 유지하며 줄어듭니다.",
       },
     },
   },

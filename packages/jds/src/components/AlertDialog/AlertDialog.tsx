@@ -215,7 +215,7 @@ const AlertDialogFooter = forwardRef<HTMLDivElement, AlertDialogFooterProps>(
 
     return (
       <ButtonLayoutContext.Provider value={buttonLayout}>
-        <div ref={ref} className={styles.footer}>
+        <div ref={ref} className={styles.footer({ hasCheckbox: checkboxes.length > 0 })}>
           {checkboxes}
           {actions.length > 0 && (
             <div className={styles.buttonGroup({ buttonLayout })}>{actions}</div>
