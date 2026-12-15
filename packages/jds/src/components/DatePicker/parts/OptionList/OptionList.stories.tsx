@@ -48,7 +48,7 @@ const meta: Meta<typeof OptionList> = {
     docs: {
       description: {
         component:
-          "DatePicker에서 연도와 월을 고르는 목록입니다. 배럴에 공개되지 않으며 DatePicker 내부에서만 사용합니다. 내부 프리미티브인 Listbox를 surface 없이 감싸 DatePicker 패널 표면 위에 바로 옵션만 그리고, 선택 값은 밖에서 통제합니다. 높이는 달력 본문 높이를 받아 맞추며, 처음 열릴 때 선택된 항목이 보이도록 스크롤합니다.",
+          "DatePicker에서 연도와 월을 고르는 목록입니다. 배럴에 공개되지 않으며 DatePicker 내부에서만 사용합니다. 내부 프리미티브인 Listbox를 surface 없이 감싸 DatePicker 패널 표면 위에 바로 옵션만 그리고, 선택 값은 밖에서 통제합니다. 높이는 달력 본문 높이를 받아 맞추며, 처음 열릴 때 앞뒤 항목이 있다는 걸 알 수 있도록 선택된 항목이 세 번째 칸에 오게 스크롤합니다.",
       },
     },
   },

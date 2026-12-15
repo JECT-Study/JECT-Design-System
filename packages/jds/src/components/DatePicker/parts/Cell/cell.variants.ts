@@ -123,7 +123,7 @@ export const cellAppearances = [
     disabled: true,
     background: vars.color.semantic.fill.subtler,
     outline: null,
-    label: vars.color.semantic.object.static.subtle,
+    label: vars.color.semantic.object.subtler,
     overlay: vars.color.semantic.fill.boldest,
   },
 ] as const satisfies readonly CellAppearance[];
