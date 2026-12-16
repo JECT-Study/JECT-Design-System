@@ -62,7 +62,7 @@ AccordionItem.displayName = "Accordion.Item";
 /**
  * Accordion.Trigger
  * - 아코디언을 열고 닫는 헤더/버튼 영역입니다.
- * - Context에서 주입된 size에 따라 스타일(아이콘 크기, 폰트 크기)이 결정됩니다.
+ * - Context에서 주입된 size에 따라 스타일(아이콘 크기, 제목 글자, 위아래 여백)이 결정됩니다.
  */
 export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   ({ children, withPrefixIcon, className, ...restProps }, ref) => {

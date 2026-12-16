@@ -11,7 +11,7 @@
 - 기본 `size` — `lg`에서 `md`로 변경, `size`를 지정하지 않은 호출부는 여백, 제목, 아이콘이 작아짐, 이전 모습을 유지하려면 `size="lg"` 지정
 - 아이템 사이 간격 — `Accordion.Root`의 24px `gap` 제거, 아이템마다 위아래 여백(lg 20px, md 16px, sm 16px)과 아래쪽 1px `stroke.alpha.subtle` 구분선 추가
 - hover, focus ring 영역 — trigger 주변에서 위아래 여백을 포함한 제목 영역 전체로 변경, 모서리 4px에서 0으로 변경, 좌우로 16px 넓게 표시, 펼친 본문에는 표시하지 않음
-- 누를 수 있는 영역 — 제목 위아래 여백까지 넓어져 hover가 보이는 곳 어디를 눌러도 열고 닫힘
+- 누를 수 있는 영역 — 제목 위아래 여백까지 넓어짐, 좌우로 16px 넓게 표시되는 hover 영역은 누를 수 없음
 - hover, pressed 오버레이 — `object.subtle` 8%, 12%에서 `fill.boldest` 5%, 8%로 변경
 - 제목 글자 — `label` normal에서 lg `title.1`, md `label.lg.bold`, sm `label.md.bold`로 변경
 - 아이콘 크기 — lg `sm`, md `xs`, sm `xs`에서 lg `xl`, md `lg`, sm `md`로 변경

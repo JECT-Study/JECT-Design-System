@@ -157,7 +157,7 @@ export const Stretched: Story = {
   parameters: {
     docs: {
       description: {
-        story: `\`isStretched\`가 true이면 내용이 컨테이너 양 끝에 맞춰지고, hover와 focus 영역은 좌우로 16px 바깥까지 그려집니다. false이면 컨테이너 안쪽 좌우 16px 여백 안에 내용을 둡니다. 아이템에 마우스를 올려 영역 차이를 확인할 수 있습니다.`,
+        story: `\`isStretched\`가 true이면 내용이 컨테이너 양 끝에 맞춰지고, hover와 focus 영역은 좌우로 16px 바깥까지 그려집니다. false이면 컨테이너 안쪽 좌우 16px 여백 안에 내용을 둡니다. 제목에 마우스를 올려 영역 차이를 확인할 수 있습니다.`,
       },
     },
   },

@@ -47,7 +47,7 @@ export const header = style({
   font: "inherit",
 });
 
-// 위아래 여백을 trigger에 두어, hover가 보이는 곳을 모두 눌러서 열고 닫을 수 있게 한다.
+// 위아래 여백을 trigger에 두어, 제목 위아래 여백을 눌러도 열고 닫히게 한다. 본문 아래쪽 여백에도 같은 값을 쓴다.
 const paddingBlockBySize = {
   lg: vars.scheme.semantic.spacing["20"],
   md: vars.scheme.semantic.spacing["16"],
@@ -114,8 +114,7 @@ export const label = style({
   overflowWrap: "break-word",
 });
 
-// 아이콘 위아래 1px로 아이콘 높이를 제목 한 줄 높이에 맞춘다.
-// 제목이 여러 줄이어도 아이콘은 첫 줄 가운데에 둔다. 칸 높이를 제목 한 줄 높이에 맞춘다.
+// 아이콘 칸 높이를 제목 한 줄 높이에 맞춰, 제목이 여러 줄이어도 아이콘이 첫 줄 가운데에 오게 한다.
 export const iconSlot = recipe({
   base: {
     display: "flex",
