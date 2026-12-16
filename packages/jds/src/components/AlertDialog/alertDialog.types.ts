@@ -22,7 +22,7 @@ export interface AlertDialogContentProps {
   /** `false`로 설정하면 Esc 키를 눌러도 닫히지 않는다. */
   closeOnEscapeKeyDown?: boolean;
   container?: HTMLElement | null;
-  /** 너비를 px 단위로 지정한다. 지정하지 않으면 400px이며, 화면이 좁으면 좌우 16px의 여백을 남기고 줄어든다. */
+  /** 너비를 px 단위로 고정한다. 지정하지 않으면 내용에 따라 400~560px 사이에서 너비가 결정된다. 화면이 좁으면 280px까지 줄어든다. */
   width?: number;
 }
 

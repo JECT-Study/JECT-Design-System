@@ -71,16 +71,18 @@ export const positioner = style({
   },
 });
 
-const defaultPanelWidth = pxToRem(400);
-const availableWidth = `calc(100% - ${pxToRem(32)})`;
+const minPanelWidth = pxToRem(400);
+const maxPanelWidth = pxToRem(560);
+// 화면이 좁으면 좌우 16px 여백을 남기고 줄어들되, 280px 아래로는 줄어들지 않는다.
+const availableWidth = `max(${pxToRem(280)}, calc(100% - ${pxToRem(32)}))`;
 
 export const panelWidth = createVar();
 
 export const panel = style({
   display: "flex",
   flexDirection: "column",
-  // 너비는 내용이 아니라 화면에 따라 정한다. 정해진 너비를 쓰다가 화면이 좁으면 좌우 16px 여백을 남기고 줄어든다.
-  width: `min(${fallbackVar(panelWidth, defaultPanelWidth)}, ${availableWidth})`,
+  minWidth: `min(${fallbackVar(panelWidth, minPanelWidth)}, ${availableWidth})`,
+  maxWidth: `min(${fallbackVar(panelWidth, maxPanelWidth)}, ${availableWidth})`,
   maxHeight: `calc(100dvh - ${pxToRem(32)})`,
   borderRadius: vars.scheme.semantic.radius["12"],
   border: `${vars.scheme.semantic.strokeWeight["1"]} solid ${vars.color.semantic.stroke.subtle}`,
