@@ -15,7 +15,9 @@ export const root = style({
   alignItems: "flex-start",
   backgroundColor: vars.color.semantic.surface.shallow,
   borderRadius: vars.scheme.semantic.radius["12"],
+  // outline은 레이아웃 박스를 차지하지 않는다. 음수 offset으로 피그마처럼 상자 안쪽에 그린다.
   outline: `${vars.scheme.semantic.strokeWeight["1"]} solid ${vars.color.semantic.stroke.subtle}`,
+  outlineOffset: `calc(${vars.scheme.semantic.strokeWeight["1"]} * -1)`,
   boxShadow: vars.environment.semantic.shadow.floated,
   overflow: "clip",
 });
