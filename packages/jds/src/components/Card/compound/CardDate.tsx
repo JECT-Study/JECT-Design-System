@@ -2,21 +2,21 @@ import { clsx } from "clsx";
 import { forwardRef } from "react";
 
 import { useCardRootGuard } from "../card.context";
-import type { CardMetaItemProps } from "../card.types";
+import type { CardDateProps } from "../card.types";
 import * as styles from "./card.css";
 
 import { getLabelClassName } from "@/utils/typography";
 
-export const CardMetaItem = forwardRef<HTMLSpanElement, CardMetaItemProps>(
+export const CardDate = forwardRef<HTMLSpanElement, CardDateProps>(
   ({ children, className, ...restProps }, ref) => {
-    useCardRootGuard("Card.MetaItem");
+    useCardRootGuard("Card.Date");
 
     return (
       <span
         ref={ref}
         className={clsx(
           getLabelClassName({ size: "sm", weight: "normal" }),
-          styles.metaItem,
+          styles.date,
           className,
         )}
         {...restProps}
@@ -27,4 +27,4 @@ export const CardMetaItem = forwardRef<HTMLSpanElement, CardMetaItemProps>(
   },
 );
 
-CardMetaItem.displayName = "Card.MetaItem";
+CardDate.displayName = "Card.Date";

@@ -1,7 +1,14 @@
 import { forwardRef, type ReactNode } from "react";
 
 import type { PostPresetBaseProps, PostLinkProps, PostButtonProps } from "../card.types";
-import { CardThumbnail, CardContent, CardMeta, CardMetaItem, CardOverlay } from "../compound";
+import {
+  CardThumbnail,
+  CardContent,
+  CardMeta,
+  CardAuthor,
+  CardDate,
+  CardOverlay,
+} from "../compound";
 import { PresetFrame, TitleBody } from "./shared";
 
 interface PostBaseProps extends PostPresetBaseProps {
@@ -18,8 +25,8 @@ const PostBase = forwardRef<HTMLDivElement, PostBaseProps>(
         <CardContent>
           <TitleBody title={title} body={body} />
           <CardMeta>
-            <CardMetaItem>{author}</CardMetaItem>
-            <CardMetaItem>{date}</CardMetaItem>
+            <CardAuthor>{author}</CardAuthor>
+            <CardDate>{date}</CardDate>
           </CardMeta>
         </CardContent>
         {layout === "horizontal" && thumbnail}
