@@ -22,7 +22,8 @@ export type CardCaptionProps = CardSlotProps<"span">;
 export type CardTitleProps = CardSlotProps<"h3">;
 export type CardBodyProps = CardSlotProps<"p">;
 export type CardMetaProps = CardSlotProps<"div">;
-export type CardMetaItemProps = CardSlotProps<"span">;
+export type CardAuthorProps = CardSlotProps<"span">;
+export type CardDateProps = CardSlotProps<"span">;
 
 interface CardLinkComponentProps extends Omit<ComponentPropsWithoutRef<"a">, "href"> {
   href: string;

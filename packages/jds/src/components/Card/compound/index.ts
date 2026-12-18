@@ -6,5 +6,6 @@ export { CardCaption } from "./CardCaption";
 export { CardTitle } from "./CardTitle";
 export { CardBody } from "./CardBody";
 export { CardMeta } from "./CardMeta";
-export { CardMetaItem } from "./CardMetaItem";
+export { CardAuthor } from "./CardAuthor";
+export { CardDate } from "./CardDate";
 export { CardOverlay } from "./CardOverlay";
