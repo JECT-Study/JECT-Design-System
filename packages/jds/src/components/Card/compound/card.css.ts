@@ -237,7 +237,6 @@ export const meta = style({
   gap: vars.scheme.semantic.spacing[12],
 });
 
-// 작성자와 날짜는 한 줄로 두고, 넘치면 말줄임한다.
 const metaText = {
   display: "block",
   cursor: "default",
@@ -247,7 +246,6 @@ const metaText = {
   textOverflow: "ellipsis",
 } satisfies StyleRule;
 
-// 작성자는 날짜보다 한 단계 진하게 둔다. 비활성이면 둘 다 다른 글자와 같은 색이 된다.
 export const author = style({ ...metaText, color: authorColor });
 
 export const date = style({ ...metaText, color: dateColor });
