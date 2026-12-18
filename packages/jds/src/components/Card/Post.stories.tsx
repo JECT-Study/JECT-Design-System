@@ -51,7 +51,7 @@ const meta = {
       description: {
         component: `포스트 카드는 게시글, 콘텐츠의 핵심 정보를 요약해 목록, 그리드에서 빠르게 훑게 하는 카드입니다. 썸네일, 제목, 요약, 메타 데이터 같은 슬롯을 고정된 구조로 담습니다.
 
-\`variant='post'\`로 Compound(\`Card.Root\` + \`Card.Thumbnail\` + \`Card.Content\` + \`Card.ContentGroup\`(\`Card.Title/Body\`) + \`Card.Meta/MetaItem\` + \`Card.Overlay\`)를 직접 조합합니다. 제목과 요약은 \`Card.ContentGroup\`으로 묶습니다. horizontal에서는 이미지를 \`Card.Content\` 뒤에 배치해 우측에 둡니다.
+\`variant='post'\`로 Compound(\`Card.Root\` + \`Card.Thumbnail\` + \`Card.Content\` + \`Card.ContentGroup\`(\`Card.Title/Body\`) + \`Card.Meta\`(\`Card.Author/Date\`) + \`Card.Overlay\`)를 직접 조합합니다. 제목과 요약은 \`Card.ContentGroup\`으로 묶습니다. horizontal에서는 이미지를 \`Card.Content\` 뒤에 배치해 우측에 둡니다.
 
 **변형 축**
 - **layout**: vertical(이미지 위) / horizontal(이미지 우측, 80×80)
@@ -95,8 +95,8 @@ export const Playground: Story = {
             <Card.Body>카드 내용은 두 줄을 넘어가면 말줄임(...) 표시합니다.</Card.Body>
           </Card.ContentGroup>
           <Card.Meta>
-            <Card.MetaItem>김젝트</Card.MetaItem>
-            <Card.MetaItem>2026년 2월 25일(수)</Card.MetaItem>
+            <Card.Author>김젝트</Card.Author>
+            <Card.Date>2026년 2월 25일(수)</Card.Date>
           </Card.Meta>
         </Card.Content>
         {layout === "horizontal" && <Card.Thumbnail image={{ alt: "포스트 카드 이미지" }} />}
@@ -156,8 +156,8 @@ export const Overview: Story = {
                         <Card.Body>카드 내용은 두 줄을 넘어가면 말줄임(...) 표시합니다.</Card.Body>
                       </Card.ContentGroup>
                       <Card.Meta>
-                        <Card.MetaItem>김젝트</Card.MetaItem>
-                        <Card.MetaItem>2026년 2월 25일(수)</Card.MetaItem>
+                        <Card.Author>김젝트</Card.Author>
+                        <Card.Date>2026년 2월 25일(수)</Card.Date>
                       </Card.Meta>
                     </Card.Content>
                     {layout === "horizontal" && (
@@ -176,7 +176,7 @@ export const Overview: Story = {
 };
 
 const LONG_TITLE = "포스트 카드 제목이 한 줄에 담기지 않을 만큼 길어진 경우";
-const LONG_META = "아주 긴 작성자 이름이 들어간 메타 항목";
+const LONG_AUTHOR = "아주 길게 적은 작성자 이름이 들어간 예시";
 
 export const LongText: Story = {
   parameters: {
@@ -204,8 +204,8 @@ export const LongText: Story = {
                   </Card.Body>
                 </Card.ContentGroup>
                 <Card.Meta>
-                  <Card.MetaItem>{LONG_META}</Card.MetaItem>
-                  <Card.MetaItem>2026년 2월 25일(수)</Card.MetaItem>
+                  <Card.Author>{LONG_AUTHOR}</Card.Author>
+                  <Card.Date>2026년 2월 25일(수)</Card.Date>
                 </Card.Meta>
               </Card.Content>
               {layout === "horizontal" && <Card.Thumbnail image={{ alt: "포스트 카드 이미지" }} />}

@@ -1,4 +1,4 @@
-import { createVar, style } from "@vanilla-extract/css";
+import { createVar, style, type StyleRule } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { pxToRem } from "utils";
 
@@ -10,6 +10,8 @@ import { CARD_PART_CAPTION, CARD_PART_OVERLAY } from "../card.types";
 const titleColor = createVar();
 const bodyColor = createVar();
 const captionColor = createVar();
+const authorColor = createVar();
+const dateColor = createVar();
 
 const horizontalImageSize = createVar();
 const horizontalPlateHeight = pxToRem(120);
@@ -25,6 +27,8 @@ export const root = recipe({
       [titleColor]: vars.color.semantic.object.bolder,
       [bodyColor]: vars.color.semantic.object.normal,
       [captionColor]: vars.color.semantic.object.alternative,
+      [authorColor]: vars.color.semantic.object.neutral,
+      [dateColor]: vars.color.semantic.object.alternative,
     },
     selectors: {
       "&[data-interactive]:not([data-disabled])": {
@@ -84,6 +88,8 @@ export const root = recipe({
           [titleColor]: vars.color.semantic.object.subtle,
           [bodyColor]: vars.color.semantic.object.subtle,
           [captionColor]: vars.color.semantic.object.subtle,
+          [authorColor]: vars.color.semantic.object.subtle,
+          [dateColor]: vars.color.semantic.object.subtle,
         },
       },
       false: {},
@@ -231,15 +237,20 @@ export const meta = style({
   gap: vars.scheme.semantic.spacing[12],
 });
 
-export const metaItem = style({
+// 작성자와 날짜는 한 줄로 두고, 넘치면 말줄임한다.
+const metaText = {
   display: "block",
   cursor: "default",
-  color: captionColor,
   minWidth: 0,
   overflow: "hidden",
   whiteSpace: "nowrap",
   textOverflow: "ellipsis",
-});
+} satisfies StyleRule;
+
+// 작성자는 날짜보다 한 단계 진하게 둔다. 비활성이면 둘 다 다른 글자와 같은 색이 된다.
+export const author = style({ ...metaText, color: authorColor });
+
+export const date = style({ ...metaText, color: dateColor });
 
 export const title = style({
   display: "block",
