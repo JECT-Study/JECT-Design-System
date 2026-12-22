@@ -273,10 +273,10 @@ export const menuItemImage = recipe({
         vars: { [thumbnailVars.width]: pxToRem(20) },
       },
       md: {
-        vars: { [thumbnailVars.width]: pxToRem(18) },
+        vars: { [thumbnailVars.width]: pxToRem(16) },
       },
       sm: {
-        vars: { [thumbnailVars.width]: pxToRem(16) },
+        vars: { [thumbnailVars.width]: pxToRem(14) },
       },
     } satisfies Record<MenuSize, StyleRule>,
   },

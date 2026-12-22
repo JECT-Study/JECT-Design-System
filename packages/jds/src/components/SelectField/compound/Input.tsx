@@ -327,7 +327,7 @@ export const SelectFieldInput = forwardRef<HTMLInputElement, SelectFieldInputPro
                 onMouseDown={e => e.preventDefault()}
                 onClick={handleIndicatorClick}
               >
-                <Icon name='chevron-down' size='md' />
+                <Icon name='chevron-down' size='sm' />
               </button>
             </span>
             {name != null && (
