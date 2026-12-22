@@ -7,7 +7,8 @@ import {
   CardTitle,
   CardBody,
   CardMeta,
-  CardMetaItem,
+  CardAuthor,
+  CardDate,
   CardOverlay,
 } from "./compound";
 import { Plate, Post } from "./presets";
@@ -21,7 +22,8 @@ export const Card = {
   Title: CardTitle,
   Body: CardBody,
   Meta: CardMeta,
-  MetaItem: CardMetaItem,
+  Author: CardAuthor,
+  Date: CardDate,
   Overlay: CardOverlay,
 
   Preset: {
@@ -42,7 +44,8 @@ export type {
   CardTitleProps,
   CardBodyProps,
   CardMetaProps,
-  CardMetaItemProps,
+  CardAuthorProps,
+  CardDateProps,
   CardOverlayProps,
 } from "./card.types";
 
@@ -62,7 +65,8 @@ export {
   CardTitle,
   CardBody,
   CardMeta,
-  CardMetaItem,
+  CardAuthor,
+  CardDate,
   CardOverlay,
 } from "./compound";
 export { PlateLink as CardPlateLink, PlateButton as CardPlateButton } from "./presets/Plate";
