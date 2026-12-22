@@ -57,7 +57,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
           <IconButton
             type='button'
             icon='x'
-            size='xs'
+            size='sm'
             hierarchy='accent'
             aria-label={`${[label, valueLabelText].filter(Boolean).join(" ")} 제거`}
             className={styles.removeButton}

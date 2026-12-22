@@ -104,7 +104,7 @@ const PaginationArrow = ({
 
   const label = isPrevious ? "이전 페이지" : "다음 페이지";
   const icon = isPrevious ? "chevron-left" : "chevron-right";
-  const iconElement = <Icon name={icon} size='xs' aria-hidden />;
+  const iconElement = <Icon name={icon} size='sm' aria-hidden />;
 
   if (getPageHref) {
     const LinkComponent: ElementType = disabled ? "a" : (linkAs ?? "a");

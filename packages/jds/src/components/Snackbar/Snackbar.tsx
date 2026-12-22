@@ -144,7 +144,7 @@ export const Snackbar = ({
       onFocus={handleFocus}
       onBlur={handleBlur}
     >
-      {iconName && <Icon name={iconName} size='sm' className={styles.icon({ feedback })} />}
+      {iconName && <Icon name={iconName} size='md' className={styles.icon({ feedback })} />}
       <div className={styles.body}>
         <div className={styles.content({ withDescription: hasDescription })}>
           <span
@@ -172,7 +172,7 @@ export const Snackbar = ({
             <IconButton
               icon='x'
               hierarchy='tertiary'
-              size='sm'
+              size='md'
               aria-label={`${title} 알림 닫기`}
               onClick={onClose}
             />

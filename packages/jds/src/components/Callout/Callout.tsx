@@ -16,9 +16,9 @@ import {
 
 const iconSizeMap = {
   lg: "lg",
-  md: "sm",
-  sm: "xs",
-  xs: "2xs",
+  md: "md",
+  sm: "sm",
+  xs: "xs",
 } as const satisfies Record<CalloutSize, IconSize>;
 
 const titleLabelSizeMap = {
