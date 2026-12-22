@@ -36,7 +36,7 @@ focus ring과 overlay 외의 시각 효과는 상호작용을 받는 요소 위�
 | checkbox check | 별도 SVG 아이콘                          |
 | dot, badge     | 별도 자식 요소 또는 별도 컴포넌트        |
 
-divider가 레이아웃 박스를 차지하면 안 되는 경우에는 `border` 대신 `inset box-shadow`로 한 면만 그린다. 디자인 치수가 stroke를 제외한 값이어서 `border-box` 안쪽이 그만큼 줄어들면 안 되는 경우가 여기에 해당한다. 같은 이유로 요소의 테두리도 `border` 대신 `outline`으로 그릴 수 있다. `Card`의 `variant='plate'`가 이 방식을 쓴다.
+divider가 레이아웃 박스를 차지하면 안 되는 경우에는 `border` 대신 `inset box-shadow`로 한 면만 그린다. 디자인 치수가 stroke를 제외한 값이어서 `border-box` 안쪽이 그만큼 줄어들면 안 되는 경우가 여기에 해당한다. 같은 이유로 요소의 테두리도 `border` 대신 `outline`으로 그릴 수 있다.
 
 ## 비상호작용 컴포넌트
 

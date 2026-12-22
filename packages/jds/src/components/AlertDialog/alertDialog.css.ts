@@ -73,7 +73,8 @@ export const positioner = style({
 
 const minPanelWidth = pxToRem(400);
 const maxPanelWidth = pxToRem(560);
-const availableWidth = `calc(100% - ${pxToRem(32)})`;
+// 화면이 좁으면 좌우 16px 여백을 남기고 줄어들되, 280px 아래로는 줄어들지 않는다.
+const availableWidth = `max(${pxToRem(280)}, calc(100% - ${pxToRem(32)}))`;
 
 export const panelWidth = createVar();
 
@@ -135,16 +136,29 @@ export const title = style({
   paddingBottom: vars.scheme.semantic.spacing["12"],
 });
 
-export const footer = style({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  alignSelf: "stretch",
-  flexShrink: 0,
-  gap: vars.scheme.semantic.spacing["12"],
-  paddingTop: vars.scheme.semantic.spacing["12"],
-  paddingInline: vars.scheme.semantic.spacing["20"],
-  paddingBottom: vars.scheme.semantic.spacing["20"],
+export const footer = recipe({
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    alignSelf: "stretch",
+    flexShrink: 0,
+    gap: vars.scheme.semantic.spacing["12"],
+    paddingTop: vars.scheme.semantic.spacing["12"],
+    paddingInline: vars.scheme.semantic.spacing["20"],
+    paddingBottom: vars.scheme.semantic.spacing["20"],
+  },
+  variants: {
+    // 체크박스는 스크롤에 밀리지 않도록 footer에 두되, 간격은 피그마처럼 본문과 16px, 버튼과 24px로 맞춘다.
+    // 본문 아래 여백 12px에 footer 위 여백 4px를 더해 16px가 된다.
+    hasCheckbox: {
+      true: {
+        gap: vars.scheme.semantic.spacing["24"],
+        paddingTop: vars.scheme.semantic.spacing["4"],
+      },
+      false: {},
+    },
+  },
 });
 
 export const buttonGroup = recipe({
