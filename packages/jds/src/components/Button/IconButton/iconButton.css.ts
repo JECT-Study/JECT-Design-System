@@ -8,6 +8,7 @@ import {
   type IconButtonHierarchy,
   type IconButtonSize,
 } from "./iconButton.types";
+import { sizeMap } from "../../Icon/IconMap";
 import { spinnerColorVar } from "../../Spinner/spinner.css";
 
 const iconButtonIconColor = createVar();
@@ -49,15 +50,21 @@ const neutralHierarchy = (color: string) => ({
   },
 });
 
+// 버튼 상자는 아이콘과 같은 크기다. 아이콘 크기표에서 값을 읽어 두 크기가 어긋나지 않게 한다.
+const iconBoxSize = (size: IconButtonSize) => ({
+  width: `${sizeMap[size]}px`,
+  height: `${sizeMap[size]}px`,
+});
+
 const sizeVariants = {
-  "2xs": { width: "12px", height: "12px" },
-  xs: { width: "14px", height: "14px" },
-  sm: { width: "16px", height: "16px" },
-  md: { width: "18px", height: "18px" },
-  lg: { width: "20px", height: "20px" },
-  xl: { width: "24px", height: "24px" },
-  "2xl": { width: "28px", height: "28px" },
-  "3xl": { width: "32px", height: "32px" },
+  "2xs": iconBoxSize("2xs"),
+  xs: iconBoxSize("xs"),
+  sm: iconBoxSize("sm"),
+  md: iconBoxSize("md"),
+  lg: iconBoxSize("lg"),
+  xl: iconBoxSize("xl"),
+  "2xl": iconBoxSize("2xl"),
+  "3xl": iconBoxSize("3xl"),
 } satisfies Record<IconButtonSize, StyleRule>;
 
 interface TapAreaShape {

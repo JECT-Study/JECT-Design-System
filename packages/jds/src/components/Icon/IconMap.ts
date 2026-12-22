@@ -9,10 +9,10 @@ export const sizeMap: Record<IconSize, number> = {
   "2xl": 28,
   xl: 24,
   lg: 20,
-  md: 18,
-  sm: 16,
-  xs: 14,
-  "2xs": 12,
+  md: 16,
+  sm: 14,
+  xs: 12,
+  "2xs": 10,
 };
 
 export const iconMap = {
