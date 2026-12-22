@@ -200,7 +200,7 @@ export const content = recipe({
   },
   compoundVariants: [
     /*
-     * 구분선도 root의 outline과 같은 이유로 border를 쓰지 않는다.
+     * 구분선도 root의 외곽선과 같은 이유로 border를 쓰지 않는다.
      * inset box-shadow는 레이아웃 박스를 차지하지 않으면서 한 면만 그릴 수 있다.
      */
     {
