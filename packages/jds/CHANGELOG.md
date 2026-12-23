@@ -1,5 +1,188 @@
 # @jects/jds
 
+## 0.13.0
+
+### Minor Changes
+
+- 50ae6b7: **Card**
+
+  `Card.MetaItem`을 제거하고 작성자와 날짜를 각각 그리는 `Card.Author`, `Card.Date`를 추가했습니다. compound로 `Card.MetaItem`을 쓰던 곳은 작성자를 `Card.Author`로, 날짜를 `Card.Date`로 바꿔야 합니다. `Card.Preset.Post`는 호출부 수정이 필요하지 않습니다.
+
+  **소비처 영향 (코드 수정 필요)**
+
+  | AS-IS                           | TO-BE                                      |
+  | ------------------------------- | ------------------------------------------ |
+  | `Card.MetaItem`, `CardMetaItem` | 작성자는 `Card.Author`, 날짜는 `Card.Date` |
+  | `CardMetaItemProps`             | `CardAuthorProps`, `CardDateProps`         |
+
+  ```diff
+   <Card.Meta>
+  -  <Card.MetaItem>{author}</Card.MetaItem>
+  -  <Card.MetaItem>{date}</Card.MetaItem>
+  +  <Card.Author>{author}</Card.Author>
+  +  <Card.Date>{date}</Card.Date>
+   </Card.Meta>
+  ```
+
+  **추가**
+  - `Card.Author` — 작성자 글자, `object.neutral`, 비활성이면 `object.subtle`, `CardAuthor`와 `CardAuthorProps`로도 export
+  - `Card.Date` — 날짜 글자, `object.alternative`, 비활성이면 `object.subtle`, `CardDate`와 `CardDateProps`로도 export
+
+  **동작 변경 (코드 수정 불필요)**
+  - `Card.Preset.Post` 작성자 — `object.alternative`에서 `object.neutral`로 변경
+
+- f081b3a: **Chip**
+
+  `disabled`일 때는 제거 버튼을 렌더링하지 않습니다. `disabled`를 지정하던 화면에서는 비활성 제거 버튼이 사라집니다. 제거가 필요한 화면은 `disabled`를 지정하지 않아야 합니다.
+  - `disabled`일 때 오른쪽 padding 변경 — 8px에서 10px, 좌우 동일
+
+- f081b3a: **Badge (ContentBadge)**
+
+  `isMuted`일 때는 `withIconButton`과 관계없이 아이콘 버튼을 렌더링하지 않습니다. `isMuted`와 `withIconButton`을 함께 지정하던 화면에서는 비활성 제거 버튼이 사라집니다. 제거가 필요한 화면은 `isMuted`를 지정하지 않아야 합니다.
+
+### Patch Changes
+
+- 3206ae0: **Accordion**
+
+  아이템마다 여백과 아래쪽 구분선을 두고, 제목 글자와 아이콘 크기, 색, 기본 `size`를 변경했습니다. 호출부 수정은 필요하지 않으며, 닫힌 아이템 높이가 커지는 등 렌더 결과가 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 기본 `size` — `lg`에서 `md`로 변경, `size`를 지정하지 않은 호출부는 여백, 제목, 아이콘이 작아짐, 이전 모습을 유지하려면 `size="lg"` 지정
+  - 아이템 사이 간격 — `Accordion.Root`의 24px `gap` 제거, 아이템마다 위아래 여백(lg 20px, md 16px, sm 16px)과 아래쪽 1px `stroke.alpha.subtle` 구분선 추가
+  - hover, focus ring 영역 — trigger 주변에서 위아래 여백을 포함한 제목 영역 전체로 변경, 모서리 4px에서 0으로 변경, 좌우로 16px 넓게 표시, 펼친 본문에는 표시하지 않음
+  - 누를 수 있는 영역 — 제목 위아래 여백까지 넓어짐, 좌우로 16px 넓게 표시되는 hover 영역은 누를 수 없음
+  - hover, pressed 오버레이 — `object.subtle` 8%, 12%에서 `fill.boldest` 5%, 8%로 변경
+  - 제목 글자 — `label` normal에서 lg `title.1`, md `label.lg.bold`, sm `label.md.bold`로 변경
+  - 아이콘 크기 — lg `sm`, md `xs`, sm `xs`에서 lg `xl`, md `lg`, sm `md`로 변경
+  - 제목과 아이콘 정렬 — 세로 가운데에서 위쪽 맞춤으로 변경, 제목이 여러 줄일 때 아이콘이 첫 줄에 위치
+  - 제목과 본문 사이 — 12px에서 lg 20px, md 16px, sm 16px로 변경
+  - 본문 — 색을 `object.bold`에서 `object.normal`로 변경, sm 글자를 `body.xs`에서 `body.sm`으로 변경
+  - 비활성 색 — 제목, 앞 아이콘, chevron, 본문을 `object.subtle`에서 `object.subtler`로 변경
+  - 제목 `h3` — 브라우저 기본 여백과 글자 스타일 제거, 전역 reset이 없는 환경에서 아이템 위 여백이 사라짐
+  - trigger 안쪽 래퍼 — `div`에서 `span`으로 변경
+
+- 16158e9: **AlertDialog**
+
+  좁은 화면의 최소 너비와 체크박스 주변 간격을 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 좁은 화면의 너비 — 좌우 16px 여백을 남기고 제한 없이 줄어들던 것을 280px 아래로는 줄어들지 않도록 변경, `width`로 280px보다 작게 지정한 값은 그대로
+  - 체크박스 간격 — `AlertDialog.Checkbox`가 있으면 본문과 체크박스 사이 24px에서 16px로, 체크박스와 버튼 사이 12px에서 24px로 변경
+
+- 16158e9: **Card**
+
+  Plate 테두리와 비활성 그림자, hover 움직임, 오버레이 진하기, Post 모서리를 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - Plate 테두리 — 상자 바깥 1px에서 상자 안쪽 1px로 변경, 썸네일 위에도 테두리 표시
+  - 비활성 Plate 그림자 — `shadow.embossed`에서 그림자 없음으로 변경
+  - hover, focus 움직임 — 2px 위로 올라가던 것을 제거, 그림자 변화는 유지
+  - hover, pressed 오버레이 — `object.assistive` 8%, 12%에서 `fill.normal` 5%, 8%로 변경
+  - Post hover, focus ring 모서리 — `radius.10`에서 `radius.12`로 변경
+
+- 707ad96: **Chip**
+
+  제거 버튼의 누르는 영역을 16px에서 18px로 넓혔습니다. 아이콘 크기는 14px 그대로이며, 호출부 수정은 필요하지 않습니다.
+
+- a3978fa: **Badge (ContentBadge)**
+
+  레이블이 한 줄로 고정되고, 부모 너비를 넘으면 말줄임표로 잘립니다. 호출부 수정은 필요하지 않습니다.
+  - 레이블 줄바꿈 제거 — 넘치는 텍스트는 말줄임표로 표시
+  - 최대 너비를 부모 너비(`100%`)로 제한
+  - 아이콘 버튼은 줄어들지 않고 크기 유지
+
+- 16158e9: **DatePicker**
+
+  테두리 위치와 일부 셀 숫자 색, 연도와 월 목록의 처음 스크롤 위치를 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - 테두리 — 상자 바깥 1px에서 상자 안쪽 1px로 변경
+  - 선택, 다른 달, 비활성이 겹친 셀 숫자 — `object.static.subtle`에서 `object.subtler`로 변경, 다크 모드에서도 보이도록 수정
+  - 연도와 월 목록 — 처음 열 때 선택 항목이 보이는 범위 끝에 붙던 것에서 세 번째 칸에 오도록 변경, 앞뒤 항목이 함께 보임
+
+- c6449f9: **Divider**
+
+  기본 선 색과 `thickness='boldest'` 두께를 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+  - 기본 선 색 — `stroke.alpha.assistive`에서 `stroke.alpha.subtle`로 변경, `dividerColorVar`로 색을 지정한 경우는 그대로
+  - 두께 — `strokeWeight` 토큰 1, 2, 4, 6을 사용하도록 변경, `thickness='boldest'`는 8px에서 6px로 감소
+
+- bbcac11: **DropdownMenu**
+
+  항목의 숫자 배지, 상호작용 오버레이, `DropdownMenu.Tree` 펼침 버튼 색을 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `suffixBadge` 배지 스타일 — `hierarchy='secondary'` `badgeStyle='solid'`에서 `hierarchy='tertiary'` `badgeStyle='hollow'`로 변경
+  - `suffixBadge` 배지 크기 — 메뉴 크기보다 한 단계 작게 변경, 메뉴 `lg`, `md`, `sm`에서 배지 `md`, `sm`, `xs`
+  - hover, pressed 오버레이 — 색 `object.assistive`에서 `fill.normal`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+  - `DropdownMenu.Tree` 펼침 버튼 아이콘 색 — `object.boldest`에서 `object.neutral`로 변경
+
+- 707ad96: **DropdownMenu**
+
+  `size='sm'`일 때 `DropdownMenu.Tree` 펼침 버튼의 누르는 영역을 16px에서 18px로 넓혔습니다. 아이콘 크기는 14px 그대로이며, 호출부 수정은 필요하지 않습니다.
+
+- 707ad96: **IconButton**
+
+  버튼 크기가 Icon 크기와 같도록 `lg`보다 작은 크기의 버튼이 작아집니다. 호출부 수정은 필요하지 않습니다.
+  - `md` 18px에서 16px, `sm` 16px에서 14px, `xs` 14px에서 12px, `2xs` 12px에서 10px로 변경 — 안쪽 아이콘과 `condensed`가 아닐 때의 padding 바깥 크기도 함께 작아짐
+
+- 707ad96: **Icon**
+
+  `lg`보다 작은 크기 이름의 px를 변경했습니다. 호출부 수정은 필요하지 않으며, 같은 크기 이름의 아이콘이 2px씩 작게 렌더링됩니다. 이전 px를 유지하려면 `sm`은 `md`로, `xs`는 `sm`으로, `2xs`는 `xs`로 한 단계 올립니다. 18px에 해당하는 크기 이름은 더 이상 없습니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `md` — 18px에서 16px로 변경
+  - `sm` — 16px에서 14px로 변경
+  - `xs` — 14px에서 12px로 변경
+  - `2xs` — 12px에서 10px로 변경
+  - `lg` 이상 — 변경 없음
+  - 크기 이름으로 아이콘을 그리는 컴포넌트 — BlockButton, LabelButton, ContentBadge, Checkbox, Accordion, Listbox, Select, Table, Menu, DropdownMenu, DatePicker, TextField, DateField, TimeField, FileField, Field 레이블 도움말 아이콘이 함께 작아짐
+  - Steps, Callout, File, Toast, Snackbar, Pagination의 아이콘 — 크기 이름을 한 단계 올려 이전과 같은 px 유지
+
+- c6449f9: **LocalNavigation**
+
+  제목 색을 `object.bolder`에서 `object.boldest`로 변경했습니다. 호출부 수정은 필요하지 않습니다.
+
+- bbcac11: **Menu**
+
+  `Menu.Button`, `Menu.Anchor`의 숫자 배지와 상호작용 오버레이를 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `suffixBadge` 배지 스타일 — `hierarchy='secondary'` `badgeStyle='solid'`에서 `hierarchy='tertiary'` `badgeStyle='hollow'`로 변경
+  - `suffixBadge` 배지 크기 — 메뉴 크기보다 한 단계 작게 변경, 메뉴 `lg`, `md`, `sm`에서 배지 `md`, `sm`, `xs`
+  - hover, pressed 오버레이 — 색 `object.assistive`에서 `fill.normal`로, 불투명도 hover 8%에서 5%로, pressed 12%에서 8%로 변경
+
+- 707ad96: **Menu (Menu / DropdownMenu)**
+
+  항목 썸네일 크기를 아이콘 크기와 같게 변경했습니다. 호출부 수정은 필요하지 않습니다.
+  - 썸네일 — `md` 18px에서 16px, `sm` 16px에서 14px로 변경, `lg` 20px는 그대로
+
+- 707ad96: **SelectField**
+
+  펼침 아이콘 크기를 18px에서 14px로 변경했습니다. 호출부 수정은 필요하지 않습니다.
+
+- 707ad96: **Spinner**
+
+  Icon과 같은 크기 체계를 따르므로, `lg`보다 작은 크기 이름의 px가 함께 변경됩니다. 호출부 수정은 필요하지 않습니다.
+  - `md` 18px에서 16px, `sm` 16px에서 14px, `xs` 14px에서 12px, `2xs` 12px에서 10px로 변경 — 버튼의 로딩 Spinner도 함께 작아짐
+
+- c6449f9: **Steps**
+
+  비활성 단계의 레이블 굵기를 `bold`(520)에서 `normal`(480)로 변경했습니다. 활성 단계는 그대로 `bold`입니다. 호출부 수정은 필요하지 않습니다.
+
+- bbcac11: **Table**
+
+  `Table.RowItem`의 배지와 앞쪽 아이콘 색을 변경했습니다. 호출부 수정은 필요하지 않으며, 렌더 결과만 달라집니다.
+
+  **동작 변경 (코드 수정 불필요)**
+  - `variant='badge'` 배지 — `hierarchy='primary'`에서 `hierarchy='secondary'`로 변경, 배경 `fill.subtle`에서 `fill.subtler`로, 글자 `object.bold`에서 `object.neutral`로 변경
+  - `variant='label'`의 `prefixIcon` 색 — 상위 요소의 글자 색을 물려받던 것에서 레이블 글자와 같은 `object.bold`로 고정
+
+- c6449f9: **Thumbnail**
+
+  `appearance='outlined'` 테두리를 이미지 위에 그리도록 변경했습니다. `border`나 `outline`으로 테두리를 덮어쓰던 스타일이 아니면 호출부 수정은 필요하지 않습니다.
+  - `appearance='outlined'` 테두리 — `border`에서 안쪽으로 당긴 `outline`으로 변경, 상자 크기는 그대로, 테두리 안쪽으로 1px씩 줄어들던 이미지가 상자 전체를 채우고 테두리가 이미지 위에 그려짐, `border`나 `outline`을 덮어쓰던 스타일은 확인 필요
+  - 기본값이 `appearance='outlined'`라 `Card`의 `variant='post'` 썸네일과 `Menu`, `DropdownMenu`의 썸네일 항목에도 같은 결과 적용
+
 ## 0.12.0
 
 ### Minor Changes
