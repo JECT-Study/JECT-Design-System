@@ -3,19 +3,19 @@
     "typeface": {
       "title": {
         "$type": "string",
-        "$value": "Pretendard Variable"
+        "$value": "Traject Variable"
       },
       "label": {
         "$type": "string",
-        "$value": "Pretendard Variable"
+        "$value": "Traject Variable"
       },
       "body": {
         "$type": "string",
-        "$value": "Pretendard Variable"
+        "$value": "Traject Variable"
       },
       "syntax": {
         "$type": "string",
-        "$value": "D2Coding"
+        "$value": "Traject Mono"
       }
     },
     "font": {
@@ -109,25 +109,25 @@
         "title": {
           "bold": {
             "$type": "number",
-            "$value": 650
+            "$value": 710
           },
           "normal": {
             "$type": "number",
-            "$value": 620
+            "$value": 670
           },
           "subtle": {
             "$type": "number",
-            "$value": 590
+            "$value": 630
           }
         },
         "label": {
           "bold": {
             "$type": "number",
-            "$value": 520
+            "$value": 540
           },
           "normal": {
             "$type": "number",
-            "$value": 480
+            "$value": 490
           },
           "subtle": {
             "$type": "number",
@@ -137,7 +137,7 @@
         "body": {
           "bold": {
             "$type": "number",
-            "$value": 440
+            "$value": 450
           },
           "normal": {
             "$type": "number",
