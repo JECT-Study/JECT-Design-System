@@ -59,9 +59,9 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
         >
           <span className={styles.fileInfo}>
             {isLoading ? (
-              <Spinner size='xs' className={styles.spinner} />
+              <Spinner size='sm' className={styles.spinner} />
             ) : (
-              <Icon size='xs' name='paperclip' className={styles.icon} />
+              <Icon size='sm' name='paperclip' className={styles.icon} />
             )}
             <span
               className={clsx(getLabelClassName({ size: "md", weight: "subtle" }), styles.fileName)}
@@ -79,7 +79,7 @@ export const File = forwardRef<HTMLButtonElement, FileProps>(
         {removable && !readonly && !disabled && (
           <IconButton
             hierarchy='tertiary'
-            size='sm'
+            size='md'
             icon='x'
             className={styles.removeButton}
             aria-label={`${fileName} 파일 삭제`}

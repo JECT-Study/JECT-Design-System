@@ -204,7 +204,7 @@ export const DropdownMenuTree = forwardRef<HTMLButtonElement, DropdownMenuTreePr
 const menuTreeIconSizeByMenuSize: Record<MenuSize, IconButtonSize> = {
   lg: "lg",
   md: "md",
-  sm: "xs",
+  sm: "sm",
 } as const;
 
 DropdownMenuTree.displayName = "DropdownMenu.Tree";

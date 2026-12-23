@@ -69,7 +69,7 @@ export const Toast = ({
 
   return (
     <div id={id} className={clsx(styles.root({ feedback }), phaseClassName)}>
-      {iconName && <Icon name={iconName} size='sm' className={styles.icon({ feedback })} />}
+      {iconName && <Icon name={iconName} size='md' className={styles.icon({ feedback })} />}
       <div className={styles.content({ withDescription: hasDescription })}>
         <span className={clsx(styles.label, getLabelClassName({ size: "md", weight: "normal" }))}>
           {title}
