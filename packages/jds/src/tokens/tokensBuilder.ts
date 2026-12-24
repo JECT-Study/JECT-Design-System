@@ -108,15 +108,35 @@ function getTextStyleProperty(
   };
 }
 
+/**
+ * @description title 단계별로 Figma 텍스트 스타일에 연결된 굵기 변수입니다.
+ *
+ * @remarks
+ * `textStyles.json`에는 연결된 변수 이름 없이 굵기 숫자만 있어 여기서 직접 지정합니다.
+ * Figma에서 title 텍스트 스타일의 굵기 변수를 바꾸면 함께 수정해야 합니다.
+ */
+const TITLE_WEIGHTS: Record<string, string> = {
+  "1": "subtle",
+  "2": "subtle",
+  "3": "normal",
+  "4": "normal",
+  "5": "bold",
+  "6": "bold",
+};
+
 function getTextStyleWeightTokenPath(
   category: string,
+  size: string,
   semanticWeight: string | undefined,
-  fontWeight: string,
 ): string {
   if (category === "title") {
-    return fontWeight === "Bold" || fontWeight === "700"
-      ? "primitive/font/weight/title/bold"
-      : "primitive/font/weight/title/normal";
+    const titleWeight = TITLE_WEIGHTS[size];
+
+    if (!titleWeight) {
+      throw new Error(`Missing title weight for text style: title-${size}`);
+    }
+
+    return `primitive/font/weight/title/${titleWeight}`;
   }
 
   if (category === "label") {
@@ -210,7 +230,7 @@ function normalizeExtractedTextStyles(
         fontFamily: getTextStyleProperty(typographyTokens, typefaceTokenName, textStyle.fontFamily),
         fontWeight: getTextStyleProperty(
           typographyTokens,
-          getTextStyleWeightTokenPath(category, weight, textStyle.fontWeight),
+          getTextStyleWeightTokenPath(category, size, weight),
           textStyle.fontWeight,
         ),
         letterSpacing: getTextStyleProperty(
