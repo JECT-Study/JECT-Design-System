@@ -492,6 +492,10 @@ TextStyle은 Figma Variables collection이 아니라 `input/textStyles.json`에�
 
 각 leaf는 fontFamily, fontWeight, fontSize, lineHeight, letterSpacing을 조합한 vanilla-extract `StyleRule`입니다. 대응하는 typography primitive가 있으면 해당 CSS 변수를 참조하고, 없으면 입력값을 CSS에서 사용할 수 있는 형태로 정규화해 포함합니다.
 
+따라서 `textStyles.json`은 어떤 텍스트 스타일이 있는지를 정하는 목록으로 쓰이고, 파일에 적힌 서체, 굵기, 크기 등의 값은 대응하는 primitive가 없을 때만 사용됩니다.
+
+Title은 token 이름에 weight가 없어 `tokensBuilder.ts`의 `TITLE_WEIGHTS`에서 단계별 굵기를 지정합니다. Figma에서 title의 굵기 변수를 바꾸거나 단계를 추가하면 `TITLE_WEIGHTS`도 함께 수정합니다.
+
 ### 토큰 재생성
 
 Figma Variables의 변경은 다음 순서로 코드에 반영됩니다.
