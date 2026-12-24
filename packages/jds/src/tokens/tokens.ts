@@ -1,5 +1,5 @@
 // 자동 생성된 디자인 토큰 - 수정 금지
-// 생성 시간: 2026. 11. 17. 오전 11:20:41
+// 생성 시간: 2026. 12. 24. 오후 4:13:55
 
 export const designTokens = {
   "colorPrimitive": {
@@ -2329,7 +2329,7 @@ export const designTokens = {
       "fontSize": "var(--typo-primitive-fontSize-title-6)",
       "lineHeight": "var(--typo-primitive-font-lineHeight-title-6)",
       "fontFamily": "var(--typo-primitive-typeface-title)",
-      "fontWeight": "var(--typo-primitive-fontWeight-title-normal)",
+      "fontWeight": "var(--typo-primitive-fontWeight-title-bold)",
       "letterSpacing": "var(--typo-primitive-font-letterSpacing-title-6)",
       "paragraphSpacing": "0px",
       "paragraphIndent": "0px"
@@ -2338,7 +2338,7 @@ export const designTokens = {
       "fontSize": "var(--typo-primitive-fontSize-title-5)",
       "lineHeight": "var(--typo-primitive-font-lineHeight-title-5)",
       "fontFamily": "var(--typo-primitive-typeface-title)",
-      "fontWeight": "var(--typo-primitive-fontWeight-title-normal)",
+      "fontWeight": "var(--typo-primitive-fontWeight-title-bold)",
       "letterSpacing": "var(--typo-primitive-font-letterSpacing-title-5)",
       "paragraphSpacing": "0px",
       "paragraphIndent": "0px"
@@ -2347,7 +2347,7 @@ export const designTokens = {
       "fontSize": "var(--typo-primitive-fontSize-title-4)",
       "lineHeight": "var(--typo-primitive-font-lineHeight-title-4)",
       "fontFamily": "var(--typo-primitive-typeface-title)",
-      "fontWeight": "var(--typo-primitive-fontWeight-title-bold)",
+      "fontWeight": "var(--typo-primitive-fontWeight-title-normal)",
       "letterSpacing": "var(--typo-primitive-font-letterSpacing-title-4)",
       "paragraphSpacing": "0px",
       "paragraphIndent": "0px"
@@ -2356,7 +2356,7 @@ export const designTokens = {
       "fontSize": "var(--typo-primitive-fontSize-title-3)",
       "lineHeight": "var(--typo-primitive-font-lineHeight-title-3)",
       "fontFamily": "var(--typo-primitive-typeface-title)",
-      "fontWeight": "var(--typo-primitive-fontWeight-title-bold)",
+      "fontWeight": "var(--typo-primitive-fontWeight-title-normal)",
       "letterSpacing": "var(--typo-primitive-font-letterSpacing-title-3)",
       "paragraphSpacing": "0px",
       "paragraphIndent": "0px"
@@ -2365,7 +2365,7 @@ export const designTokens = {
       "fontSize": "var(--typo-primitive-fontSize-title-2)",
       "lineHeight": "var(--typo-primitive-font-lineHeight-title-2)",
       "fontFamily": "var(--typo-primitive-typeface-title)",
-      "fontWeight": "var(--typo-primitive-fontWeight-title-normal)",
+      "fontWeight": "var(--typo-primitive-fontWeight-title-subtle)",
       "letterSpacing": "var(--typo-primitive-font-letterSpacing-title-2)",
       "paragraphSpacing": "0px",
       "paragraphIndent": "0px"
@@ -2374,7 +2374,7 @@ export const designTokens = {
       "fontSize": "var(--typo-primitive-fontSize-title-1)",
       "lineHeight": "var(--typo-primitive-font-lineHeight-title-1)",
       "fontFamily": "var(--typo-primitive-typeface-title)",
-      "fontWeight": "var(--typo-primitive-fontWeight-title-normal)",
+      "fontWeight": "var(--typo-primitive-fontWeight-title-subtle)",
       "letterSpacing": "var(--typo-primitive-font-letterSpacing-title-1)",
       "paragraphSpacing": "0px",
       "paragraphIndent": "0px"
