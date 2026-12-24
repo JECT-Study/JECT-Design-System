@@ -1,5 +1,5 @@
 // 자동 생성된 VE 전역 토큰 스타일 - 수정 금지
-// 생성 시간: 2026. 12. 23. 오후 6:09:45
+// 생성 시간: 2026. 12. 24. 오후 12:55:06
 import { globalStyle } from "@vanilla-extract/css";
 
 import { vars } from "./vars.css";
@@ -946,10 +946,10 @@ globalStyle(":root", {
     [vars.scheme.semantic.position["24"]]: "24",
     [vars.scheme.semantic.breakpoint.min]: "1200",
     [vars.scheme.semantic.breakpoint.max]: "2560",
-    [vars.typo.primitive.typeface.title]: "Traject Variable",
-    [vars.typo.primitive.typeface.label]: "Traject Variable",
-    [vars.typo.primitive.typeface.body]: "Traject Variable",
-    [vars.typo.primitive.typeface.syntax]: "Traject Mono",
+    [vars.typo.primitive.typeface.title]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.label]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.body]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.syntax]: "\"Traject Mono\", \"Traject Mono Fallback Menlo\", \"Traject Mono Fallback Consolas\", \"Traject Mono Fallback Courier\", \"Traject Mono Fallback Apple SD Gothic Neo\", \"Traject Mono Fallback Malgun Gothic\", monospace",
     [vars.typo.primitive.fontSize.title["1"]]: "20px",
     [vars.typo.primitive.fontSize.title["2"]]: "24px",
     [vars.typo.primitive.fontSize.title["3"]]: "28px",
@@ -1161,10 +1161,10 @@ globalStyle(":root", {
     [vars.scheme.semantic.position["24"]]: "24",
     [vars.scheme.semantic.breakpoint.min]: "768",
     [vars.scheme.semantic.breakpoint.max]: "1199",
-    [vars.typo.primitive.typeface.title]: "Traject Variable",
-    [vars.typo.primitive.typeface.label]: "Traject Variable",
-    [vars.typo.primitive.typeface.body]: "Traject Variable",
-    [vars.typo.primitive.typeface.syntax]: "Traject Mono",
+    [vars.typo.primitive.typeface.title]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.label]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.body]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.syntax]: "\"Traject Mono\", \"Traject Mono Fallback Menlo\", \"Traject Mono Fallback Consolas\", \"Traject Mono Fallback Courier\", \"Traject Mono Fallback Apple SD Gothic Neo\", \"Traject Mono Fallback Malgun Gothic\", monospace",
     [vars.typo.primitive.fontSize.title["1"]]: "20px",
     [vars.typo.primitive.fontSize.title["2"]]: "24px",
     [vars.typo.primitive.fontSize.title["3"]]: "28px",
@@ -1337,10 +1337,10 @@ globalStyle(":root", {
     [vars.scheme.semantic.position["24"]]: "24",
     [vars.scheme.semantic.breakpoint.min]: "320",
     [vars.scheme.semantic.breakpoint.max]: "767",
-    [vars.typo.primitive.typeface.title]: "Traject Variable",
-    [vars.typo.primitive.typeface.label]: "Traject Variable",
-    [vars.typo.primitive.typeface.body]: "Traject Variable",
-    [vars.typo.primitive.typeface.syntax]: "Traject Mono",
+    [vars.typo.primitive.typeface.title]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.label]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.body]: "\"Traject Variable\", \"Traject Fallback\", \"Traject Fallback Malgun\", sans-serif",
+    [vars.typo.primitive.typeface.syntax]: "\"Traject Mono\", \"Traject Mono Fallback Menlo\", \"Traject Mono Fallback Consolas\", \"Traject Mono Fallback Courier\", \"Traject Mono Fallback Apple SD Gothic Neo\", \"Traject Mono Fallback Malgun Gothic\", monospace",
     [vars.typo.primitive.fontSize.title["1"]]: "18px",
     [vars.typo.primitive.fontSize.title["2"]]: "20px",
     [vars.typo.primitive.fontSize.title["3"]]: "24px",
