@@ -1,6 +1,7 @@
 // Vanilla Extract 형식의 전역 reset CSS
 // reference: https://piccalil.li/blog/a-more-modern-css-reset/
 import { globalStyle } from "@vanilla-extract/css";
+import { vars } from "tokens";
 
 // 모든 요소의 box-sizing을 보더박스로 설정
 globalStyle("*, *::before, *::after", {
@@ -32,7 +33,7 @@ globalStyle("li", {
 
 // 핵심 body 기본값
 globalStyle("body", {
-  fontFamily: '"Pretendard Variable", "D2Coding", sans-serif',
+  fontFamily: vars.typo.primitive.typeface.body,
   minHeight: "100vh",
   lineHeight: 1.5,
 });

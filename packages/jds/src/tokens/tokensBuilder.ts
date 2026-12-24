@@ -282,6 +282,50 @@ function collectVarsAssignment(
   }
 }
 
+const TYPEFACE_VARIABLE_PREFIX = "--primitive-typeface-";
+const SANS_FALLBACKS = '"Traject Fallback", "Traject Fallback Malgun", sans-serif';
+const MONO_FALLBACKS = [
+  '"Traject Mono Fallback Menlo"',
+  '"Traject Mono Fallback Consolas"',
+  '"Traject Mono Fallback Courier"',
+  '"Traject Mono Fallback Apple SD Gothic Neo"',
+  '"Traject Mono Fallback Malgun Gothic"',
+  "monospace",
+].join(", ");
+
+/**
+ * @description Figma의 서체 이름 뒤에 대체 서체를 붙입니다.
+ *
+ * @remarks
+ * Figma 변수에는 서체 이름을 하나만 담을 수 있습니다. 이름만 내보내면 소비처가 서체를 불러오지 못했을 때
+ * 브라우저 기본 서체(보통 명조 계열)로 표시됩니다.
+ * `Traject Fallback` 계열은 `traject-font/fallback.css`가, `Traject Mono Fallback` 계열은 `traject-mono.css`가
+ * 선언하는 이름이며, 불러오지 않은 환경에서는 건너뜁니다.
+ */
+function withFallbackTypefaces(
+  responsiveCssVariables: DeviceResponsiveCssVariables,
+): DeviceResponsiveCssVariables {
+  return Object.fromEntries(
+    Object.entries(responsiveCssVariables).map(([cssVariableName, deviceValues]) => {
+      if (!cssVariableName.startsWith(TYPEFACE_VARIABLE_PREFIX)) {
+        return [cssVariableName, deviceValues];
+      }
+
+      const fallbacks = cssVariableName.endsWith("-syntax") ? MONO_FALLBACKS : SANS_FALLBACKS;
+
+      return [
+        cssVariableName,
+        Object.fromEntries(
+          Object.entries(deviceValues).map(([device, typeface]) => [
+            device,
+            `"${typeface}", ${fallbacks}`,
+          ]),
+        ),
+      ];
+    }),
+  );
+}
+
 const GENERATED_AT_LINE = /^\/\/ 생성 시간: .*$/m;
 
 /**
@@ -332,7 +376,7 @@ const cssVariables = {
   colorPrimitive: parsedTokens["color-primitive"].cssVariables,
   colorSemantic: parsedTokens["color-semantic"].cssVariables,
   scheme: parsedTokens.scheme.cssVariables,
-  typography: parsedTokens.typography.cssVariables,
+  typography: withFallbackTypefaces(parsedTokens.typography.cssVariables),
   environment: parsedTokens.environment.cssVariables,
 };
 
